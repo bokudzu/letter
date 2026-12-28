@@ -42,7 +42,7 @@ section{margin-top:2.6em}
 .x.w0{background-image:var(--xs)}
 #marks .x.shut{opacity:0}
 /* готовий лист: хрестики можна грати мишкою або пальцем; нота, що звучить, підсвічена */
-.end #roll{pointer-events:auto;touch-action:pan-y}.desk .end #roll{cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}.desk .end #roll.held{cursor:grabbing}
+.end #roll{pointer-events:auto;touch-action:pan-y;clip-path:inset(calc(100% - var(--rh)*var(--rk,1) - 6px) 0 0)}.desk .end #roll{cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}.desk .end #roll.held{cursor:grabbing}
 /* золота нитка: нота, що звучить у готовому листі, і її літера міняють колір на золотий і плавно вертаються до свого */
 :root,[data-c=linen]{--gold:#c97a00;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23c97a00' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=night]{--gold:#ffc23d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc23d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=viburnum]{--gold:#ffc83d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc83d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}
 #marks .x.gold{opacity:1}.x.gold::after{content:"";position:absolute;inset:0;background:inherit;background-image:var(--xg);opacity:0;animation:gild var(--t) ease-in}@keyframes gild{0%,50%{opacity:1}100%{opacity:0}}
@@ -671,13 +671,19 @@ function loop(){const me=token;(function step(){if(me!==token)return;
 function feed(){const lim=ac.currentTime-t0+(FX.open?.6:2.2);while(next<ev.length&&sec(ev[next].q)<lim)sound(ac,st,ev[next++],t0)}
 
 /* поки звучить цілковита цифрова тиша, навушники й звукові карти «засинають» і плавно відкриваються саме на першій ноті. Нечутний сигнал (35 Гц, −54 дБ, і тінь шуму) тримає їх відкритими */
-const fresh=()=>{const c=new (window.AudioContext||webkitAudioContext)(),o=c.createOscillator(),g=c.createGain(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0),s=c.createBufferSource();for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.0001;
+/* айфон глушить музику на сайтах, коли телефон у беззвучному режимі. Кажемо йому, що це відтворення, а не звуковий ефект; старішим – через тихий програвач */
+let hum=null;
+const loud=()=>{try{if(navigator.audioSession){navigator.audioSession.type='playback';return}}catch{}
+  if(hum||!(/iP(hone|ad|od)/.test(navigator.userAgent)||/Mac/.test(navigator.platform)&&navigator.maxTouchPoints>1))return;
+  const n=8000,b=new DataView(new ArrayBuffer(44+n)),w=(o,s)=>[...s].forEach((c,i)=>b.setUint8(o+i,c.charCodeAt(0)));w(0,'RIFF');b.setUint32(4,36+n,true);w(8,'WAVEfmt ');b.setUint32(16,16,true);b.setUint16(20,1,true);b.setUint16(22,1,true);b.setUint32(24,8000,true);b.setUint32(28,8000,true);b.setUint16(32,1,true);b.setUint16(34,8,true);w(36,'data');b.setUint32(40,n,true);for(let i=44;i<44+n;i++)b.setUint8(i,128);
+  hum=new Audio(URL.createObjectURL(new Blob([b.buffer],{type:'audio/wav'})));hum.loop=true;hum.setAttribute('playsinline','');hum.play().catch(()=>{hum=null})};
+const fresh=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}const c=new (window.AudioContext||webkitAudioContext)(),o=c.createOscillator(),g=c.createGain(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0),s=c.createBufferSource();for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.0001;
   o.frequency.value=35;g.gain.value=.002;o.connect(g).connect(c.destination);o.start();s.buffer=b;s.loop=true;s.connect(c.destination);s.start();return c};
 /* на телефоні музика відкривається на весь екран, якщо браузер це вміє (Android – так, Safari на iPhone – ні) */
 const phone=()=>matchMedia('(pointer:coarse) and (hover:none)').matches&&Math.min(screen.width,screen.height)<600;
 const full=()=>{try{if(phone()&&!document.fullscreenElement)document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch(()=>{})}catch{}};
 document.addEventListener('fullscreenchange',()=>setTimeout(()=>{if(pl&&['play','pause','done'].includes(state)){build();draw()}},250)); // висота екрана змінилася: приміряємо лист наново
-const wake=ms=>Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
+const wake=ms=>(loud(),Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,ms))]));
 /* музика починається, щойно обрано кольори */
 function begin(){
   $('gate').hidden=true;$('sw').hidden=!EDIT;$('m').hidden=false;build();clearInterval(timer);token++;poke={};
@@ -701,7 +707,7 @@ function dye(c,keep){
 }
 document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{dye(b.value,true);b.blur()});
 document.querySelectorAll('#pick button').forEach(b=>b.onclick=async()=>{if(state!=='gate')return;state='open';const me=token;dye(b.value,true);$('gate').classList.add('go');
-  await Promise.all([wake(900),full(),loaded,settings,new Promise(r=>setTimeout(r,650))]);if(me===token&&state==='open')begin()});
+  await Promise.all([wake(2500),full(),loaded,settings,new Promise(r=>setTimeout(r,650))]);if(me===token&&state==='open')begin()});
 async function toggle(){ // пауза: дотик будь-де або пробіл
   if(state==='play'){state='pause';word('RESUME');draw();await ac.suspend()}
   else if(state==='pause'){await ac.resume();state='play';awake();if(ready)word('AGAIN');token++;loop()}
@@ -710,7 +716,7 @@ $('go').onclick=async e=>{e.stopPropagation();
   if(state==='pause')return toggle(); if(state!=='done'&&!(state==='play'&&ready))return;
   state='wait';token++;clearInterval(timer);
   pl=roll(pl);ev=events(pl);settle();build();
-  ac.close();ac=fresh();const up=wake(900);full();await up;scrollTo(0,0);begin();
+  ac.close();ac=fresh();const up=wake(2500);full();await up;scrollTo(0,0);begin();
 };
 $('m').addEventListener('click',e=>{if(!e.target.closest('a'))toggle()});
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest?.('#tune,#mark,#sw')&&(state==='play'||state==='pause')){e.preventDefault();toggle()}});

@@ -22,9 +22,9 @@ input{border-bottom:1px solid #000;width:20ch;max-width:100%;font-size:16px}
 section{margin-top:2.6em}
 .in{padding-left:4ch}
 /* слова: лист, поруч Леонтович, поруч – про літери й [ AGAIN ]; усі колонки починаються на одній лінії */
-#go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
+#go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#hint2{display:none}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
 #go{display:block;margin:-12px 0 calc(.45em - 12px)}#piece a{text-decoration:none}#piece a:hover,#piece a:focus-visible{text-decoration:underline}
-@media(max-width:600px){#cap{grid-template-columns:1fr max-content;gap:0 1.2em}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}}
+@media(max-width:600px){#cap{grid-template-columns:1fr max-content;gap:0 1.2em}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}#hint span{display:none}#hint2{display:block;width:0;min-width:100%;margin-top:.9em}}
 /* імʼя: антиква, решта: моноширинний */
 #name{margin:.5em 0 1em}
 .w{display:flex;padding-bottom:calc(var(--n)*2.4 + var(--s)*var(--nk,1)*.1);margin-left:calc(var(--s)*var(--nk,1)*-.06)}
@@ -33,8 +33,8 @@ section{margin-top:2.6em}
 :root[lang=uk] .w{padding-bottom:calc(var(--n)*3.5 + var(--s)*var(--nk,1)*.1)}:root[lang=uk] .tiny .w{padding-bottom:calc(var(--n)*3)}:root[lang=uk] #name .w:last-child{padding-bottom:calc(var(--n)*2.3 + var(--s)*var(--nk,1)*.1)}
 .c i{position:absolute;left:50%;top:calc(100% + var(--s)*var(--nk,1)*.08);white-space:pre;text-align:center;font:var(--n)/1.35 Menlo,Consolas,"DejaVu Sans Mono",monospace;opacity:0;transform:translate(-50%,-.9em);transition:opacity .35s,transform .35s}
 .c.tag i{opacity:.5;transform:translate(-50%,0);transition:opacity .12s,transform .3s cubic-bezier(.2,.9,.3,1)}
-.end .c.on{cursor:pointer;transition:color .7s,transform .5s cubic-bezier(.2,.9,.3,1),-webkit-text-stroke-width .5s;-webkit-text-stroke:0 currentColor}.end .c.on.hot,.end .c.on:active{color:var(--hot,var(--other));transform:scale(1.1);-webkit-text-stroke-width:.018em;transition-duration:.09s}
-@media(hover:hover){.end .c.on:hover{color:var(--hot,var(--other));transform:scale(1.1);-webkit-text-stroke-width:.018em}}
+.end .c.on{cursor:pointer;transition:color .7s,transform .5s cubic-bezier(.2,.9,.3,1),-webkit-text-stroke-width .5s;-webkit-text-stroke:0 currentColor}.end .c.on.hot,.end .c.on:active{color:var(--gold);transform:scale(1.1);-webkit-text-stroke-width:.018em;transition-duration:.09s}
+@media(hover:hover){.end .c.on:hover{color:var(--gold);transform:scale(1.1);-webkit-text-stroke-width:.018em}}
 /* партитура */
 #roll{position:relative;overflow:hidden;font-size:11px;line-height:1;white-space:pre}
 #tape,#marks{position:absolute;left:50%;top:0;will-change:transform}
@@ -42,7 +42,11 @@ section{margin-top:2.6em}
 .x.w0{background-image:var(--xs)}
 #marks .x.shut{opacity:0}
 /* готовий лист: хрестики можна грати мишкою або пальцем; нота, що звучить, підсвічена */
-.end #roll{pointer-events:auto;touch-action:pan-y}.desk .end #roll{cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}.desk .end #roll.held{cursor:grabbing}.lit{position:absolute;pointer-events:none;background:var(--other);opacity:0;animation:lit var(--t) ease-out}@keyframes lit{from{opacity:.5}to{opacity:0}}
+.end #roll{pointer-events:auto;touch-action:pan-y}.desk .end #roll{cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}.desk .end #roll.held{cursor:grabbing}
+/* золота нитка: нота, що звучить у готовому листі, і її літера міняють колір на золотий і плавно вертаються до свого */
+:root,[data-c=linen]{--gold:#c97a00;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23c97a00' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=night]{--gold:#ffc23d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc23d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=viburnum]{--gold:#ffc83d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc83d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}
+#marks .x.gold{opacity:1}.x.gold::after{content:"";position:absolute;inset:0;background:inherit;background-image:var(--xg);opacity:0;animation:gild var(--t) ease-in}@keyframes gild{0%,50%{opacity:1}100%{opacity:0}}
+body.end #name .c.on.gold{color:var(--gold)!important;transition-duration:.09s}
 /* хор вишитий: хрестик = вісімка; праворуч від риски лише малюнок на полотні, ліворуч уже нитка */
 .x{position:absolute;background-repeat:repeat-x;background-image:var(--xt)}
 #veil{position:absolute;left:50%;right:0;top:0;bottom:0;background:var(--cloth);opacity:.74}#tape .layer{position:absolute;top:0;clip-path:inset(0 100% 0 0)}#tape .layer.open{clip-path:inset(0);transition:clip-path 9s linear}
@@ -104,7 +108,7 @@ section{margin-top:2.6em}
 <h1 id="name"></h1>
 <div id="cap">
 <div id="let"><div id="says"></div><p class="late l2" id="sign">yours, Albert</p><p class="late l2" id="when">Berlin, December 2026</p></div>
-<div class="late l3" id="piece"><p class="hd" id="hd">music</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p></div>
+<div class="late l3" id="piece"><p class="hd" id="hd">music</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p><p id="hint2"></p></div>
 <div id="tch"><button id="go" class="late l3"><span>[</span> AGAIN <span>]</span></button><p class="late l3" id="hint"></p></div>
 </div>
 <section id="score"><div id="roll" aria-hidden="true"><div id="rin"><div id="tape"></div><div id="marks"></div><div id="veil"></div><div id="line"></div></div></div></section>
@@ -515,7 +519,8 @@ function clue(){ // два приклади з самого імені: та н�
   return [a,b].filter(Boolean).sort((x,y)=>x.i-y.i).map(x=>x.k+'\u00a0–\u2060\u00a0'+x.v.replace(' ','\u00a0')).join(', ')+(c.length>2?tx.more:'');
 }
 function settle(){
-  $('hint').textContent=tx.hint.replace('{}',clue())+(matchMedia('(hover:hover) and (pointer:fine)').matches?tx.score:''); // гортати можна лише на комп’ютері
+  const [h1,h2]=(tx.hint.replace('{}',clue())+(matchMedia('(hover:hover) and (pointer:fine)').matches?tx.score:tx.score2)).split('|'),more=document.createElement('span'); // на телефоні друга частина опису стоїть під Леонтовичем
+  more.textContent=h2;$('hint').replaceChildren(h1,more);$('hint2').textContent=h2.trim();
   pl.seq=null;stay={}; const g=pl.notes.filter(n=>n.kind==='gliss'), z=crown(), a=g.length?sec(g[0].s):z-.6;
   g.forEach(n=>n.ls.forEach(l=>stay[l]??=sec(n.s))); const rest=L.filter(l=>l.ch!==' '&&stay[l.i]===undefined).map(l=>l.i); rest.forEach((l,i)=>stay[l]=a+(z-a)*(i+1)/rest.length);
 }
@@ -622,22 +627,22 @@ function tape(){
   const top=Math.max(79,...pl.notes.map(n=>Math.max(n.p,n.p2||0)-pl.k)),hi=row(top),lo=row(43),H=hi-lo+1,T=$('tape'),W=Math.ceil(at(NB*3)),span=e=>{const a=Math.round(at(e.q));return [a,Math.max(1,Math.round(at(e.q+e.d))-a)]};
   $('rin').style.transform='translateX(-50%)';T.textContent='';$('marks').textContent='';T.textContent='-'.repeat(100);chw=T.getBoundingClientRect().width/100||6.6;T.textContent='';marks=[];
   // соло: такі самі хрестики, як у хору, тільки білі
-  cloth=[];keys={};delete pl.stop;const busy=new Set();ev.filter(e=>e.name&&!e.dbl).forEach(e=>{const len=e.len??e.d,[a,n]=span({q:e.q,d:len}),y=hi-row(e.p-pl.k),x=document.createElement('div');for(let i=0;i<n;i++){if(!busy.has(y+':'+(a+i)))cloth.push([a+i,y,1]);keys[y+':'+(a+i)]={e,a,n,y,d:len};busy.add(y+':'+(a+i))}
+  cloth=[];keys={};lamp=new Map();delete pl.stop;const busy=new Set();ev.filter(e=>e.name&&!e.dbl).forEach(e=>{const len=e.len??e.d,[a,n]=span({q:e.q,d:len}),y=hi-row(e.p-pl.k),x=document.createElement('div');for(let i=0;i<n;i++){if(!busy.has(y+':'+(a+i)))cloth.push([a+i,y,1]);keys[y+':'+(a+i)]={e,a,n,y,d:len};lamp.set(e,{a,n,x:[x]});busy.add(y+':'+(a+i))}
     x.className='x w0';x.style.cssText=`left:${a*chw}px;top:${y*chw}px;width:${n*chw}px;height:${chw}px;background-size:${chw}px ${chw}px`;marks.push([x,sec(e.q),Math.max(sec(e.q)+.3,sec(e.q+len)),e.hit===undefined?-1:pl.gate[e.hit]?sec(pl.gate[e.hit]*3):-1])});
   // кожна нота хору: окремий шар, що дописується вперед, коли її відчинено
   const sewn=new Set();layers=[];for(const pc in pl.gate)for(let vi=0;vi<4;vi++){const mine=ev.filter(e=>!e.name&&e.w%12===+pc&&e.vi===vi);if(!mine.length)continue;const b0=Math.max(0,Math.floor(Math.min(...mine.map(e=>e.q))/3*6-6)/6),a0=Math.round(b0*6),rows=Array.from({length:H},()=>Array(Math.max(0,W-a0)).fill(' '));
     mine.forEach(e=>{const [a,n]=span(e),y=hi-row(e.w);for(let i=0;i<n;i++)if(rows[y]&&!busy.has(y+':'+(a+i))&&!sewn.has(y+':'+(a+i))){rows[y][a+i-a0]='-';sewn.add(y+':'+(a+i));cloth.push([a+i,y,0]);keys[y+':'+(a+i)]={e,a,n,y,d:e.d}}});
-    const d=document.createElement('div');d.className='layer';d.style.left=a0*chw+'px';rows.forEach((r,y)=>{for(let i=0;i<r.length;i++)if(r[i]==='-'){let n=1;while(r[i+n]==='-')n++;const e=document.createElement('div');e.className='x';e.style.cssText=`left:${i*chw}px;top:${y*chw}px;width:${n*chw}px;height:${chw}px;background-size:${chw}px ${chw}px`;d.append(e);i+=n}});d.style.width=Math.max(0,W-a0)*chw+'px';d.style.height=H*chw+'px';layers.push([d,sec(b0*3),Math.max(1,W-a0)])}
+    const d=document.createElement('div');d.className='layer';d.style.left=a0*chw+'px';rows.forEach((r,y)=>{for(let i=0;i<r.length;i++)if(r[i]==='-'){const o=keys[y+':'+(a0+i)]?.e;let n=1;while(r[i+n]==='-'&&keys[y+':'+(a0+i+n)]?.e===o)n++;const e=document.createElement('div');e.className='x';e.style.cssText=`left:${i*chw}px;top:${y*chw}px;width:${n*chw}px;height:${chw}px;background-size:${chw}px ${chw}px`;d.append(e);if(!lamp.has(o))lamp.set(o,{a:a0+i,n,x:[]});lamp.get(o).x.push(e);i+=n-1}});d.style.width=Math.max(0,W-a0)*chw+'px';d.style.height=H*chw+'px';layers.push([d,sec(b0*3),Math.max(1,W-a0)])}
   T.append(...layers.map(l=>l[0]));$('marks').append(...marks.map(m=>m[0]));document.body.style.setProperty('--rh',H*chw+'px');
 }
-let pan=0,cloth=[],keys={},HALF=0,RK=[1,1],LIFT=0,VW=0; // RK: висота партитури під час музики й поруч із листом
+let pan=0,cloth=[],keys={},lamp=new Map(),HALF=0,RK=[1,1],LIFT=0,VW=0; // RK: висота партитури під час музики й поруч із листом
 const settleRoll=q=>{const x=Math.max(0,Math.min(1,(q-crown()+.15)/1.3));return calm?+(x>0):x*x*(3-2*x)}; // на останній ноті партитура осідає й дає місце листу
 const word=t=>{const a=$('go').querySelectorAll('span');a[0].nextSibling.data=' '+tx[t]+' '};
 const stop=()=>pl.stop??=Math.max(...cloth.map(c=>c[0]))+1; // риска спиняється рівно за останнім хрестиком
 /* стрічка їде, доки її кінець не дійде до правого краю; далі стоїть, а риска сама йде до останньої ноти */
 function roll2(q){
   let s=q<0?0:Math.min(stop(),at(beatAt(q)));if(calm)s=Math.floor(s/12)*12;
-  const e=settleRoll(q),rk=RK[0]+(RK[1]-RK[0])*e,half=VW/2/(chw*rk),M=Math.max(0,stop()-half+.8),d=Math.min(6,M),x=s-M,k0=x<=-d?s:x>=d?M:M-(d-x)**2/(4*d),k=k0+(pan=q>E0+1?Math.min(0,Math.max(Math.min(0,half-.8-k0),pan)):0); // pan: прокрутка готового листа
+  const e=settleRoll(q),rk=RK[0]+(RK[1]-RK[0])*e,half=VW/2/(chw*rk),M=Math.max(0,stop()-half+.8),d=Math.min(6,M),x=s-M,k0=x<=-d?s:x>=d?M:M-(d-x)**2/(4*d),k=k0+(pan=q>E0+1?Math.min(0,Math.max(Math.min(0,half-.8-k0),pan)):0);roll2.k=k; // pan: прокрутка готового листа
   if(roll2.e!==e){roll2.e=e;$('rin').style.transform=`translate(-50%,${-LIFT*(1-e)}px) scale(${rk})`}
   $('tape').style.transform=$('marks').style.transform=`translate3d(${-k*chw}px,0,0)`;$('line').style.transform=$('veil').style.transform=`translate3d(${(s-k)*chw}px,0,0)`;
   marks.forEach(m=>{const h=q>=m[1]&&q<m[2],v=q>=m[3];if(m.h!==h)m[0].classList.toggle('hot',m.h=h);const p=q>=m[2];if(m.p!==p)m[0].classList.toggle('past',m.p=p);if(m.v!==v)m[0].classList.toggle('shut',!(m.v=v))});
@@ -664,6 +669,10 @@ function feed(){const lim=ac.currentTime-t0+(FX.open?.6:2.2);while(next<ev.lengt
 /* поки звучить цілковита цифрова тиша, навушники й звукові карти «засинають» і плавно відкриваються саме на першій ноті. Нечутний сигнал (35 Гц, −54 дБ, і тінь шуму) тримає їх відкритими */
 const fresh=()=>{const c=new (window.AudioContext||webkitAudioContext)(),o=c.createOscillator(),g=c.createGain(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0),s=c.createBufferSource();for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.0001;
   o.frequency.value=35;g.gain.value=.002;o.connect(g).connect(c.destination);o.start();s.buffer=b;s.loop=true;s.connect(c.destination);s.start();return c};
+/* на телефоні музика відкривається на весь екран, якщо браузер це вміє (Android – так, Safari на iPhone – ні) */
+const phone=()=>matchMedia('(pointer:coarse) and (hover:none)').matches&&Math.min(screen.width,screen.height)<600;
+const full=()=>{try{if(phone()&&!document.fullscreenElement)document.documentElement.requestFullscreen?.({navigationUI:'hide'})?.catch(()=>{})}catch{}};
+document.addEventListener('fullscreenchange',()=>setTimeout(()=>{if(pl&&['play','pause','done'].includes(state)){build();draw()}},250)); // висота екрана змінилася: приміряємо лист наново
 const wake=ms=>Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
 /* музика починається, щойно обрано кольори */
 function begin(){
@@ -688,7 +697,7 @@ function dye(c,keep){
 }
 document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{dye(b.value,true);b.blur()});
 document.querySelectorAll('#pick button').forEach(b=>b.onclick=async()=>{if(state!=='gate')return;state='open';const me=token;dye(b.value,true);$('gate').classList.add('go');
-  await Promise.all([wake(900),loaded,settings,new Promise(r=>setTimeout(r,650))]);if(me===token&&state==='open')begin()});
+  await Promise.all([wake(900),full(),loaded,settings,new Promise(r=>setTimeout(r,650))]);if(me===token&&state==='open')begin()});
 async function toggle(){ // пауза: дотик будь-де або пробіл
   if(state==='play'){state='pause';word('RESUME');draw();await ac.suspend()}
   else if(state==='pause'){await ac.resume();state='play';awake();if(ready)word('AGAIN');token++;loop()}
@@ -697,39 +706,52 @@ $('go').onclick=async e=>{e.stopPropagation();
   if(state==='pause')return toggle(); if(state!=='done'&&!(state==='play'&&ready))return;
   state='wait';token++;clearInterval(timer);
   pl=roll(pl);ev=events(pl);settle();build();
-  ac.close();ac=fresh();await wake(900);scrollTo(0,0);begin();
+  ac.close();ac=fresh();const up=wake(900);full();await up;scrollTo(0,0);begin();
 };
 $('m').addEventListener('click',e=>{if(!e.target.closest('a'))toggle()});
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest?.('#tune,#mark,#sw')&&(state==='play'||state==='pause')){e.preventDefault();toggle()}});
 
 /* наприкінці літери можна торкати або водити по них мишею */
 let over=-1;
+const gild=(n,d)=>lamp.get(n)?.x.forEach(x=>{x.classList.remove('gold');x.style.setProperty('--t',(d+.6).toFixed(2)+'s');void x.offsetWidth;x.classList.add('gold');clearTimeout(x.off);x.off=setTimeout(()=>x.classList.remove('gold'),d*1000+650)}); // нота на партитурі
+const shine=(l,d)=>{const c=cells[l];c.classList.add('gold');clearTimeout(c.off);c.off=setTimeout(()=>c.classList.remove('gold'),d*700);poke[l]=performance.now();if(!glow.on){glow.on=true;glow()}}; // літера імені
 function glow(){draw();if(state==='done'&&[...Object.values(poke),...Object.values(wink)].some(t=>performance.now()-t<2600))requestAnimationFrame(glow);else glow.on=false}
 function touch(e){
   const c=document.elementFromPoint(e.clientX,e.clientY)?.closest?.('.c'),l=c?+c.dataset.l:-1;
   if(l<0||!document.body.classList.contains('end')||!L[l].on){over=-1;return} if(l===over&&e.type!=='pointerdown')return;over=l;
-  const n=pl.notes.filter(n=>n.ls.includes(l)).pop(),p=n.parts[1]?.ls.includes(l)?n.p2:n.p;
-  ac.resume();sound(ac,st,{name:1,ding:1,q:0,d:2,p,v:1},ac.currentTime+.01);poke[l]=performance.now();if(!glow.on){glow.on=true;glow()}
+  // звучить і золотіє остання нота цієї літери, яку видно; якщо не видно жодної, партитура сама під’їжджає до останньої
+  const all=ev.filter(n=>n.name&&!n.dbl&&n.ls.includes(l)&&lamp.has(n)),W=$('roll').clientWidth/2/(chw*RK[1]),seen=all.filter(n=>{const m=lamp.get(n);return m.a+m.n>roll2.k-W+1&&m.a<roll2.k+W-1}),n=(seen.length?seen:all).pop();
+  if(!seen.length)glide(lamp.get(n).a);
+  ac.resume();sound(ac,st,{name:1,ding:1,q:0,d:2,p:n.p,v:1},ac.currentTime+.01);gild(n,1);shine(l,1);
 }
 addEventListener('pointermove',touch);addEventListener('pointerdown',touch);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')over=-1});
 /* піанорол у готовому листі: нота звучить один раз, коли вказівник заходить на її хрестики, зі своєю довжиною */
 let key=null;
 function strum(e){
-  if(drag?.on||performance.now()-slid<120)return; // поки ролик їде, він мовчить
+  if(drag?.on||two||hush||performance.now()-slid<120)return; // поки ролик їде, він мовчить
   const R=$('roll').getBoundingClientRect(),x=e.clientX,y=e.clientY;let k=null;
   if(ac&&st&&document.body.classList.contains('end')&&x>=R.left&&x<=R.right&&y>=R.top-6&&y<=R.bottom+6){
     const o=$('marks').getBoundingClientRect(),u=chw*RK[1],X=(x-o.left)/u,Y=(y-o.top)/u,far=(e.pointerType==='mouse'?3:9)/u;let best=far; // дрібний хрестик ловимо з невеликим запасом
     for(let r=Math.floor(Y-far);r<=Y+far;r++)for(let c=Math.floor(X-far);c<=X+far;c++){const n=keys[r+':'+c];if(!n)continue;const d=Math.hypot(Math.max(c-X,X-c-1,0),Math.max(r-Y,Y-r-1,0));if(d<best||!k&&d<=best){best=d;k=n}}
   }
   const id=k?k.e:null;if(id===key&&!(k&&e.type==='pointerdown'))return;key=id;if(!k)return;
-  const n=k.e,d=Math.max(.35,Math.min(4,sec(n.q+k.d)-sec(n.q))),l=document.createElement('div');
+  const n=k.e,d=Math.max(.35,Math.min(4,sec(n.q+k.d)-sec(n.q)));
   ac.resume();sound(ac,st,{name:n.name,ding:1,q:0,d:d/BEAT,p:n.p,v:Math.max(.6,n.v)},ac.currentTime+.01);
-  l.className='lit';l.style.cssText=`left:${k.a*chw}px;top:${k.y*chw}px;width:${k.n*chw}px;height:${chw}px;--t:${(d+.45).toFixed(2)}s`;l.onanimationend=()=>l.remove();$('marks').append(l);
+  gild(n,d);if(n.name)n.ls.forEach(l=>shine(l,d));
 }
-/* на комп’ютері готовий ролик прокручується назад до початку і вперед: коліщатком, двома пальцями по тачпаду або перетягуванням */
-let drag=null,slid=-1e9;
+/* готовий ролик прокручується назад до початку і вперед: на комп’ютері коліщатком, тачпадом або перетягуванням, на телефоні двома пальцями */
+let drag=null,slid=-1e9,two=null,hush=false,sail=0;
+const slide=px=>{const was=pan;pan+=px/(chw*RK[1]);roll2(1e9);slid=performance.now();key=null;return pan!==was},
+  glide=a=>{cancelAnimationFrame(sail);let i=0;const step=()=>{slide((a-roll2.k)*chw*RK[1]*.2);if(++i<24)sail=requestAnimationFrame(step)};step()};
+{
+  const R=$('roll'),mid=e=>(e.touches[0].clientX+e.touches[1].clientX)/2;
+  R.addEventListener('touchstart',e=>{cancelAnimationFrame(sail);if(e.touches.length!==2||!document.body.classList.contains('end'))return;if(e.cancelable)e.preventDefault();two={x:mid(e),t:performance.now(),v:0};hush=true},{passive:false});
+  R.addEventListener('touchmove',e=>{if(!two||e.touches.length<2)return;if(e.cancelable)e.preventDefault();const x=mid(e),t=performance.now(),dx=two.x-x;two.v=two.v*.5+dx/Math.max(8,t-two.t)*8;two.x=x;two.t=t;slide(dx)},{passive:false});
+  const end=e=>{if(two&&e.touches.length<2){let v=performance.now()-two.t<80?two.v:0;two=null;const go=()=>{if(Math.abs(v)<.3||!slide(v))return;v*=.95;sail=requestAnimationFrame(go)};go()}if(!e.touches.length)hush=false};
+  addEventListener('touchend',end);addEventListener('touchcancel',end);
+}
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
-  const R=$('roll'),ok=()=>document.body.classList.contains('end'),slide=px=>{const was=pan;pan+=px/(chw*RK[1]);roll2(1e9);slid=performance.now();key=null;return pan!==was};
+  const R=$('roll'),ok=()=>document.body.classList.contains('end');
   document.documentElement.classList.add('desk');
   R.addEventListener('wheel',e=>{if(!ok()||e.ctrlKey)return;const h=Math.abs(e.deltaX)>Math.abs(e.deltaY),moved=slide((h?e.deltaX:e.deltaY)*(e.deltaMode===1?18:e.deltaMode===2?innerWidth*.8:1));if(moved||h)e.preventDefault()},{passive:false});
   R.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&ok()){drag={x:e.clientX,on:false};e.preventDefault()}});
@@ -747,11 +769,11 @@ function unpack(c){try{if(!/^[\w-]{6,}$/.test(c))return null;const u=[...atob(c.
   const r=[''];for(let i=0;i<o.length;i++){if(o[i]===255)r.push('');else if(o[i]===254){const l=o[++i];r[r.length-1]+=new TextDecoder().decode(new Uint8Array(o.slice(i+1,i+1+l)));i+=l}else r[r.length-1]+=AB[o[i]]??''}return r}catch{return null}}
 let mail=[],lines=1;
 const TX={
-  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'music',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'part of this music is your name, read as notes: {}. touch the letters to hear them. an algorithm writes this music anew each time. listen again: it will be a little different',score:'. you can play and scroll the score below, too',more:', and so on',
+  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'music',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'part of this music is your name, read as notes: {}. touch the letters to hear them. an algorithm writes this music anew each time.| listen again: it will be a little different',score:'. you can play and scroll the score below, too',score2:'. you can play the score below, too, and scroll it with two fingers',more:', and so on',
     dear:'dear',sign:'yours, Albert',msg:'— happy new year!',AGAIN:'LISTEN AGAIN',RESUME:'RESUME',title:'letter from Albert',col:['linen','night','viburnum'],w1:'https://en.wikipedia.org/wiki/Mykola_Leontovych',w2:'https://en.wikipedia.org/wiki/Shchedryk_(song)'},
-  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'музика',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'частина цієї музики\u00a0– твоє ім’я, прочитане як ноти: {}. торкнися літер, щоб почути їх. алгоритм щоразу складає цю музику наново. послухай ще раз: буде трішки інакше',score:'. партитуру внизу теж можна грати й гортати',more:' і так далі',
+  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'музика',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'частина цієї музики\u00a0– твоє ім’я, прочитане як ноти: {}. торкнися літер, щоб почути їх. алгоритм щоразу складає цю музику наново.| послухай ще раз: буде трішки інакше',score:'. партитуру внизу теж можна грати й гортати',score2:'. партитуру внизу теж можна грати, а двома пальцями гортати',more:' і так далі',
     dear:'вітаю,',sign:'твій Альберт',msg:'– щасливого нового року!',AGAIN:'ПОСЛУХАТИ ЩЕ РАЗ',RESUME:'ДАЛІ',title:'лист від Альберта',col:['льон','ніч','калина'],w1:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Леонтович_Микола_Дмитрович'),w2:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Щедрик_(Леонтович)')}};
-TX.vy={...TX.uk,hi:'Вітаю,',ther:'Вам лист',choose:'оберіть свої кольори',hint:'частина цієї музики\u00a0– Ваше ім’я, прочитане як ноти: {}. торкніться літер, щоб почути їх. алгоритм щоразу складає цю музику наново. послухайте ще раз: буде трішки інакше',sign:'Ваш Альберт',title:'лист від Альберта'};
+TX.vy={...TX.uk,hi:'Вітаю,',ther:'Вам лист',choose:'оберіть свої кольори',hint:'частина цієї музики\u00a0– Ваше ім’я, прочитане як ноти: {}. торкніться літер, щоб почути їх. алгоритм щоразу складає цю музику наново.| послухайте ще раз: буде трішки інакше',sign:'Ваш Альберт',title:'лист від Альберта'};
 let tx=TX.en;
 function speak(k){
   tx=k==='u'?TX.uk:k==='v'?TX.vy:TX.en;uk=tx!==TX.en;document.documentElement.lang=uk?'uk':'en';document.title=tx.title;

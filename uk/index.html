@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <link rel="preload" href="../assets/sound.mp3" as="fetch" type="audio/mpeg" crossorigin>
-<title>a letter for you</title>
-<meta property="og:title" content="a letter for you from Albert"><meta name="robots" content="noindex,nofollow">
+<title>letter from Albert</title>
+<meta property="og:title" content="letter from Albert"><meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#f5efe3">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <style>
@@ -13,7 +13,7 @@
 [data-c=night]{color-scheme:dark;--cloth:#15100f;--one:#fff6ee;--other:#fff6ee;--seam:#e33a3c;--tail:#ea4a4a;--hot:#ea4a4a;--xs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23fff6ee' stroke-width='2.1' stroke-linecap='square'/%3E%3C/svg%3E");--xt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23e33a3c' stroke-width='2.1' stroke-linecap='square'/%3E%3C/svg%3E")}
 [data-c=viburnum]{color-scheme:dark;--cloth:#8a0c17;--rule:#fff;--seam:#000;--one:#f2aba3;--other:#ffffff;--xs:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffffff' stroke-width='2.1' stroke-linecap='square'/%3E%3C/svg%3E");--xt:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23000' stroke-width='2.1' stroke-linecap='square'/%3E%3C/svg%3E")}
 :root{background:var(--cloth)}html,body,#veil{transition:background-color .7s}
-body{--pad:28px;margin:0;padding:44px 28px 0;box-sizing:border-box;min-height:var(--vh,100vh);display:flex;flex-direction:column;overflow-x:hidden;background:var(--cloth);color:var(--one);font:14px/1.6 Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace}
+body{--pad:28px;margin:0;padding:44px 28px 0;box-sizing:border-box;min-height:var(--vh,100vh);display:flex;flex-direction:column;overflow-x:hidden;background:var(--cloth);color:var(--one);font:14px/1.6 Menlo,Consolas,"DejaVu Sans Mono",monospace}
 p,h1{margin:0;font:inherit}
 main{flex:1;display:flex;flex-direction:column}#name{max-width:1040px}
 button,input{font:inherit;color:inherit;background:none;border:0;border-radius:0;padding:12px 0;margin:-12px 0}
@@ -28,10 +28,10 @@ section{margin-top:2.6em}
 /* імʼя: антиква, решта: моноширинний */
 #name{margin:.5em 0 1em}
 .w{display:flex;padding-bottom:calc(var(--n)*2.4 + var(--s)*var(--nk,1)*.1);margin-left:calc(var(--s)*var(--nk,1)*-.06)}
-.c{position:relative;text-align:center;font:400 calc(var(--s)*var(--nk,1))/1.12 Name,Georgia,serif;user-select:none;-webkit-user-select:none}
+.c{position:relative;contain:layout style;text-align:center;font:400 calc(var(--s)*var(--nk,1))/1.12 Name,Georgia,serif;user-select:none;-webkit-user-select:none}
 .c.no{opacity:0}.comma{width:0;overflow:visible;margin-left:-.04em;font:400 calc(var(--s)*var(--nk,1))/1.12 Name,Georgia,serif;color:var(--other);opacity:0;user-select:none;-webkit-user-select:none}.mail .comma{opacity:1;transition:opacity .5s}
 :root[lang=uk] .w{padding-bottom:calc(var(--n)*3.5 + var(--s)*var(--nk,1)*.1)}:root[lang=uk] .tiny .w{padding-bottom:calc(var(--n)*3)}:root[lang=uk] #name .w:last-child{padding-bottom:calc(var(--n)*2.3 + var(--s)*var(--nk,1)*.1)}
-.c i{position:absolute;left:50%;top:calc(100% + var(--s)*var(--nk,1)*.08);white-space:pre;text-align:center;font:var(--n)/1.35 Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace;opacity:0;transform:translate(-50%,-.9em);transition:opacity .35s,transform .35s}
+.c i{position:absolute;left:50%;top:calc(100% + var(--s)*var(--nk,1)*.08);white-space:pre;text-align:center;font:var(--n)/1.35 Menlo,Consolas,"DejaVu Sans Mono",monospace;opacity:0;transform:translate(-50%,-.9em);transition:opacity .35s,transform .35s}
 .c.tag i{opacity:1;transform:translate(-50%,0);transition:opacity .12s,transform .3s cubic-bezier(.2,.9,.3,1)}
 .end .c.on{cursor:pointer;transition:color .7s,transform .5s cubic-bezier(.2,.9,.3,1),-webkit-text-stroke-width .5s;-webkit-text-stroke:0 currentColor}.end .c.on.hot,.end .c.on:active{color:var(--hot,var(--other));transform:scale(1.1);-webkit-text-stroke-width:.018em;transition-duration:.09s}
 @media(hover:hover){.end .c.on:hover{color:var(--hot,var(--other));transform:scale(1.1);-webkit-text-stroke-width:.018em}}
@@ -50,7 +50,7 @@ section{margin-top:2.6em}
 #name{margin:.1em 0 0!important}#name .w:last-child{padding-bottom:calc(var(--s)*var(--nk,1)*.17)}
 .c{color:var(--other)}a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:1px}a:hover{opacity:.7}
 /* розміри підібрано наперед, щоб готовий лист умістився на екран, і діють від першої ноти: --nk імʼя, --rk партитура */
-#score{position:relative;margin-top:auto;padding:26px 0 20px}#roll{height:calc(var(--rh)*var(--rk,1))}#rin{position:absolute;left:50%;top:0;width:260%;height:var(--rh);transform:translateX(-50%) scale(var(--rk,1));transform-origin:50% 0}
+#score{position:relative;margin-top:auto;padding:26px 0 20px}#roll{height:calc(var(--rh)*var(--rk,1));pointer-events:none}#rin{position:absolute;left:50%;bottom:0;width:800%;height:var(--rh);transform:translateX(-50%);transform-origin:50% 100%;will-change:transform}
 .tight{padding-top:12px}.tight #name{margin:0!important}.tight #dear,.tight #cap{font-size:13px;line-height:1.45}.tight #cap{margin-top:.7em}.tight #sign{margin-top:.9em}.tight #score{padding:16px 0 12px}.tight #sw{top:3px}
 .tiny #dear,.tiny #cap{font-size:12px;line-height:1.35}.tiny .w{padding-bottom:calc(var(--n)*1.8)}.tiny .c i{font-size:calc(var(--n)*.86)!important}.tiny #score{padding:10px 0 8px}
 @media(max-width:600px){.tight #when{margin-top:.9em}.tight #tch,.tight #piece{margin-top:1.1em}}
@@ -64,6 +64,8 @@ section{margin-top:2.6em}
 .raw #gate,.raw #veil,body.raw,:root:has(body.raw){transition:none!important}
 .a12 .c.key b{background:var(--other);color:var(--cloth);clip-path:inset(.17em 0 0)}
 .a6 .c.shut::before{content:"";position:absolute;left:.05em;right:.05em;top:.2em;height:.72em;background:var(--one)}
+#name .w:last-child{padding-bottom:calc(var(--s)*var(--nk,1)*.17)!important}
+#name .w.up{padding-bottom:0!important}.w.up .c i{top:auto;bottom:calc(100% - var(--s)*var(--nk,1)*.16)}.w.up .c:not(.tag) i{transform:translate(-50%,.9em)}
 .still,.still *{transition:none!important}
 .late{opacity:0;visibility:hidden}.late.on{opacity:1;visibility:visible;transition:opacity 1.6s}
 /* вхід: лист від Альберта й три полотна на вибір */
@@ -100,8 +102,8 @@ section{margin-top:2.6em}
 <h1 id="name"></h1>
 <div id="cap">
 <div id="let"><div id="says"></div><p class="late l2" id="sign">yours, Albert</p><p class="late l2" id="when">Berlin, December 2026</p></div>
-<div class="late l3" id="piece"><p class="hd" id="hd">[ PIECE ]</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p></div>
-<div id="tch"><button id="go" class="late l3"><span>[</span> AGAIN <span>]</span></button><p class="late l3" id="hint">some letters of your name are notes. touch them</p></div>
+<div class="late l3" id="piece"><p class="hd" id="hd">[ MUSIC ]</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p></div>
+<div id="tch"><button id="go" class="late l3"><span>[</span> AGAIN <span>]</span></button><p class="late l3" id="hint"></p></div>
 </div>
 <section id="score"><div id="roll" aria-hidden="true"><div id="rin"><div id="tape"></div><div id="marks"></div><div id="veil"></div><div id="line"></div></div></div></section>
 </main>
@@ -468,14 +470,18 @@ function build(){ // імʼя: клітинка завширшки з найжи
   let row=null;ws.forEach((w,k)=>{if(!row||split){row=document.createElement('div');row.className='w';$('name').append(row)}
     w.forEach((l,j)=>{const c=document.createElement('span');c.className='c no'+(l.on?' on':'');c.dataset.l=l.i;c.style.width=W(l)+'em';if(k&&!j&&!split)c.style.marginLeft='.32em';const gl=document.createElement('b'),u=document.createElement('u');u.textContent=l.ch;gl.append(u);c.append(gl,document.createElement('i'));cells[l.i]=c;row.append(c)})});
   if(uk){const k=document.createElement('span');k.className='comma';k.textContent=',';k.setAttribute('aria-hidden','true');row.append(k)}
+  if(split&&ws.length===2)$('name').querySelector('.w').classList.add('up');
   tape();fitAll();spread();rig();
 }
 function fitAll(){ // приміряємо готовий лист і шукаємо найбільші розміри, за яких видно все; далі вони вже не міняються
   const B=document.body,R=$('roll'),y=scrollY,set=(n,r,t)=>{B.style.setProperty('--nk',n);B.style.setProperty('--rk',r);B.classList.toggle('tight',!!t);B.classList.toggle('tiny',t===2)};
-  B.style.setProperty('--vh',innerHeight+'px');B.classList.add('still');R.style.margin='0';R.style.width='100%';const fits=()=>B.getBoundingClientRect().height<=innerHeight, W=document.documentElement.clientWidth;
+  B.classList.add('still');R.style.margin='0';R.style.height='';R.style.width='100%';B.offsetHeight;const H=innerHeight;B.style.setProperty('--vh',H+'px');const fits=()=>B.getBoundingClientRect().height<=H+.5, W=document.documentElement.clientWidth;
   const big=W<600?[1,.9,.8,.7]:[1.35,1.2,1.1,1,.9,.8];
-  find:for(const [n,t,rs] of [[1,false,big],[1,true,big],[.88,true,big],[.76,true,[.9,.8,.7]],[.66,true,[.8,.7,.6]],[.56,true,[.7,.6,.5]],[.66,2,[.7,.6,.5]],[.56,2,[.6,.5,.42]],[.46,2,[.5,.42]],[.56,2,[.5]]])for(const r of rs){set(n,r,t);if(fits())break find}
-  const x=R.getBoundingClientRect().left;R.style.marginLeft=-x+'px';R.style.width=W+'px';B.offsetHeight;B.classList.remove('still');if(scrollY!==y)scrollTo(0,y);
+  // імʼя лишається великим: довгому листу поступається партитура, аж до тонкої смужки; дрібнішає імʼя, лише коли інакше ніяк
+  let rk=1;find:for(const [n,t,rs] of [[1,false,[...big,.6,.5,.42]],[1,true,[.6,.5,.42,.34,.27]],[1,2,[.34,.27,.2]],[.88,2,[.2]],[.76,2,[.2]],...(H<480?[[.66,2,[.2]],[.56,2,[.2]],[.46,2,[.2]]]:[[1,true,[.27]]])])for(const r of rs){set(n,rk=r,t);if(fits())break find}
+  const x=R.getBoundingClientRect().left;R.style.marginLeft=-x+'px';R.style.width=W+'px';B.offsetHeight;B.classList.remove('still');
+  const b=R.getBoundingClientRect(),rh=parseFloat(B.style.getPropertyValue('--rh')),low=Math.min(b.bottom,H-12);LIFT=b.bottom-low;RK=[Math.max(rk,Math.min(big[0],(low-$('name').getBoundingClientRect().bottom-8)/rh)),rk];VW=W;HALF=W/2/(chw*rk);roll2.e=null;
+  const full=rh*RK[0]+LIFT;R.style.height=full+'px';R.style.marginTop=rh*rk-full+'px';if(scrollY!==y)scrollTo(0,y);
 }
 function spread(){ // підписи під літерами розсуваються рівно настільки, щоб між ними був просвіт
   const ref=$('name').querySelector('i');if(!ref)return;ref.textContent='0000000000';const ch=ref.getBoundingClientRect().width/10;ref.textContent='';const ns=pl.pool[pl.cur].ns;
@@ -493,13 +499,21 @@ function put(l,seen,heat,pc){ // seen: 0–1 непрозорість; heat: 1 �
   c.v=seen>(c.v||0)?(c.v||0)+(seen-(c.v||0))*k:seen;c.g=c.g===undefined?W:c.g+(W-c.g)*(W>c.g?k:Math.max(k*.5,snap?1:0));
   const o=c.v>.004?c.v.toFixed(3):'0';c.classList.toggle('no',o==='0');if(c.o!==o){c.o=o;c.style.opacity=o==='0'?'':o}
   c.classList.toggle('hot',(heat||0)>.3);c.classList.toggle('tag',!!n);if(n&&c.pc!==pc){c.pc=pc;c.lastChild.textContent=n}
-  const w=Math.round(c.g);if(c.w!==w){c.w=w;c.style.fontWeight=w}
+  const w=Math.round(c.g/10)*10;if(c.w!==w){c.w=w;c.style.fontWeight=w}
 }
 // До глісандо кожна літера зникає. На ньому вони приходять назавжди: на своїй ноті, решта рівномірно між ними.
 const crown=()=>sec(pl.notes[pl.notes.length-1].s);
+const SOL=['do','','re','mi♭','mi','fa','','sol','','la','si♭','si'];
+function clue(){ // два приклади з самого імені: та нота, яку літера дасть на дотик; спершу пари, де літера є в назві ноти
+  const c=[];L.forEach((l,i)=>{const k=l.ch.toLowerCase(),n=l.on&&pl.notes.filter(n=>n.ls.includes(l.i)).pop();if(!n||c.some(x=>x.k===k))return;
+    const pc=(n.parts[1]?.ls.includes(l.i)?n.p2:n.p)%12;let v=name1(l,pc).split('\n')[0];if(/^[a-h]♭?$/.test(v))v=(uk?UN:SOL)[pc]||v;
+    const s=v[0]===k?2:v.includes(k)?1:0;if('БГҐЦНВ'.includes(l.uk||'-')&&!s)v=UL[l.uk]+' ('+v+')';if(!uk)v=EN[pc];c.push({i,k,v,s:!uk&&v[0]===k?0:s})}); // г – h (сі); англійською – назва ноти: r – d, s – g
+  const o=[...c].sort((a,b)=>b.s-a.s),a=o[0],b=o.find(x=>x!==a&&x.v!==a.v)||o[1];
+  return [a,b].filter(Boolean).sort((x,y)=>x.i-y.i).map(x=>x.k+'\u00a0–\u2060\u00a0'+x.v.replace(' ','\u00a0')).join(', ')+(c.length>2?tx.more:'');
+}
 function settle(){
-  $('hint').textContent=L.every(l=>l.on||!/\p{L}/u.test(l.ch))?tx.all:tx.hint;
-  stay={}; const g=pl.notes.filter(n=>n.kind==='gliss'), z=crown(), a=g.length?sec(g[0].s):z-.6;
+  $('hint').textContent=tx.hint.replace('{}',clue());
+  pl.seq=null;stay={}; const g=pl.notes.filter(n=>n.kind==='gliss'), z=crown(), a=g.length?sec(g[0].s):z-.6;
   g.forEach(n=>n.ls.forEach(l=>stay[l]??=sec(n.s))); const rest=L.filter(l=>l.ch!==' '&&stay[l.i]===undefined).map(l=>l.i); rest.forEach((l,i)=>stay[l]=a+(z-a)*(i+1)/rest.length);
 }
 const pace=()=>Math.min(.9,5/lines), signs=()=>crown()+1.6+(lines-1)*pace()+.9, HOLD=.35;
@@ -580,10 +594,10 @@ function calmDown(){ // імʼя вже повне: далі ним керує �
   if(ink){const z=crown();paint(Math.max(z,1e8),[],z)}
 }
 function draw(){
-  const q=state==='play'||state==='pause'?clock():state==='done'?1e9:-1, over=q>E0+1, z=crown(), now={};
+  const q=state==='play'||state==='pause'?clock():state==='done'?1e9:-1, over=q>E0+1, z=crown();let now={};
   if(q>=0&&!over){ // останній удар кожної літери
-    const hit=(l,t,pc,h,d,p)=>{if(t<=q&&!(now[l]?.[0]>t))now[l]=[t,pc,h,d,p]};
-    pl.hits.forEach(h=>h.ls.forEach(l=>hit(l,sec(h.q),h.pc,.35,Math.max(.16,sec(h.q+h.d)-sec(h.q)-.04),h.p))); pl.notes.forEach(n=>n.parts.forEach(y=>y.ls.forEach(l=>hit(l,sec(n.s),y.pc,n.kind==='last'?1.6:HOLD,Math.max(.12,sec(n.s+n.d)-sec(n.s)-.04),y===n.parts[1]?n.p2:n.p))));
+    if(!pl.seq){pl.seq=[];pl.seen=0;const hit=(...a)=>pl.seq.push(a);pl.hits.forEach(h=>h.ls.forEach(l=>hit(l,sec(h.q),h.pc,.35,Math.max(.16,sec(h.q+h.d)-sec(h.q)-.04),h.p))); pl.notes.forEach(n=>n.parts.forEach(y=>y.ls.forEach(l=>hit(l,sec(n.s),y.pc,n.kind==='last'?1.6:HOLD,Math.max(.12,sec(n.s+n.d)-sec(n.s)-.04),y===n.parts[1]?n.p2:n.p))));pl.seq.sort((a,b)=>a[1]-b[1])}
+    if(q<pl.lastq||!pl.seen){pl.seen=0;pl.now={}}pl.lastq=q;while(pl.seen<pl.seq.length&&pl.seq[pl.seen][1]<=q){const [l,...x]=pl.seq[pl.seen++];pl.now[l]=x}now=pl.now;
   }
   if(ANIM&&!over)perform(q,now,z);if(over)calmDown();
   if(!ANIM||over)for(const x of L){ if(x.ch===' ')continue; const l=x.i;
@@ -592,7 +606,8 @@ function draw(){
     const see=here?Math.min(1,.15+(q-stay[l])/.35):hot?1:a<n?.[2]+D?(1-(a-n[2])/D)**1.2:0;
     put(l,here&&hot?1:see,a<4?Math.exp(-a/(n[2]>1?1.1:.42)):0,see&&q<z?n?.[1]:undefined);
   }
-  roll2(q); document.body.classList.toggle('mail',q>=z); late(1,q>=z+.15); [...$('says').children].forEach((p,i)=>p.classList.toggle('on',q>z+1+i*pace())); late(2,q>signs()); late(3,q>signs()+1); const fin=q>signs()+1; if(fin!==ready){ready=fin;if(fin&&state!=='pause')word('AGAIN')} if(state==='pause')$('go').classList.add('on');
+  roll2(q); const calmNow=state==='play'&&q<z-.1;if(calmNow&&draw.was===pl)return;draw.was=calmNow?pl:null; // до листа на сторінці нічого не змінюється
+  document.body.classList.toggle('mail',q>=z); late(1,q>=z+.15); [...$('says').children].forEach((p,i)=>p.classList.toggle('on',q>z+1+i*pace())); late(2,q>signs()); late(3,q>signs()+1); const fin=q>signs()+1; if(fin!==ready){ready=fin;if(fin&&state!=='pause')word('AGAIN')} if(state==='pause')$('go').classList.add('on');
   document.body.classList.toggle('end',over); document.body.classList.toggle('sewn',q>sec(NB*3)+.25); invite();
 }
 /* piano roll зі знаків: один знак – одна восьма, «-» хор, «#» імʼя, «|» зараз */
@@ -602,26 +617,29 @@ let marks=[],layers=[],chw=6.6;
 const at=q=>{const x=q-LAST,[a,b]=[RIT[0],2*RIT[1]];return x<=0?2*q:2*LAST+2*((a+b*x)**1.75-a**1.75)/(b*1.75)};
 function tape(){
   const top=Math.max(79,...pl.notes.map(n=>Math.max(n.p,n.p2||0)-pl.k)),hi=row(top),lo=row(43),H=hi-lo+1,T=$('tape'),W=Math.ceil(at(NB*3)),span=e=>{const a=Math.round(at(e.q));return [a,Math.max(1,Math.round(at(e.q+e.d))-a)]};
-  T.textContent='';$('marks').textContent='';T.textContent='-'.repeat(100);chw=T.getBoundingClientRect().width/100||6.6;T.textContent='';marks=[];
+  $('rin').style.transform='translateX(-50%)';T.textContent='';$('marks').textContent='';T.textContent='-'.repeat(100);chw=T.getBoundingClientRect().width/100||6.6;T.textContent='';marks=[];
   // соло: такі самі хрестики, як у хору, тільки білі
   cloth=[];delete pl.stop;const busy=new Set();ev.filter(e=>e.name&&!e.dbl).forEach(e=>{const len=e.len??e.d,[a,n]=span({q:e.q,d:len}),y=hi-row(e.p-pl.k),x=document.createElement('div');for(let i=0;i<n;i++){if(!busy.has(y+':'+(a+i)))cloth.push([a+i,y,1]);busy.add(y+':'+(a+i))}
     x.className='x w0';x.style.cssText=`left:${a*chw}px;top:${y*chw}px;width:${n*chw}px;height:${chw}px;background-size:${chw}px ${chw}px`;marks.push([x,sec(e.q),Math.max(sec(e.q)+.3,sec(e.q+len)),e.hit===undefined?-1:pl.gate[e.hit]?sec(pl.gate[e.hit]*3):-1])});
   // кожна нота хору: окремий шар, що дописується вперед, коли її відчинено
   const sewn=new Set();layers=[];for(const pc in pl.gate)for(let vi=0;vi<4;vi++){const mine=ev.filter(e=>!e.name&&e.w%12===+pc&&e.vi===vi);if(!mine.length)continue;const b0=Math.max(0,Math.floor(Math.min(...mine.map(e=>e.q))/3*6-6)/6),a0=Math.round(b0*6),rows=Array.from({length:H},()=>Array(Math.max(0,W-a0)).fill(' '));
     mine.forEach(e=>{const [a,n]=span(e),y=hi-row(e.w);for(let i=0;i<n;i++)if(rows[y]&&!busy.has(y+':'+(a+i))&&!sewn.has(y+':'+(a+i))){rows[y][a+i-a0]='-';sewn.add(y+':'+(a+i));cloth.push([a+i,y,0])}});
-    const d=document.createElement('div');d.className='layer';d.style.left=a0*chw+'px';rows.forEach((r,y)=>{for(let i=0;i<r.length;i++)if(r[i]==='-'){let n=1;while(r[i+n]==='-')n++;const e=document.createElement('div');e.className='x';e.style.cssText=`left:${i*chw}px;top:${y*chw}px;width:${n*chw}px;height:${chw}px;background-size:${chw}px ${chw}px`;d.append(e);i+=n}});d.style.width=Math.max(0,W-a0)*chw+'px';d.style.height=H*chw+'px';layers.push([d,sec(b0*3)])}
+    const d=document.createElement('div');d.className='layer';d.style.left=a0*chw+'px';rows.forEach((r,y)=>{for(let i=0;i<r.length;i++)if(r[i]==='-'){let n=1;while(r[i+n]==='-')n++;const e=document.createElement('div');e.className='x';e.style.cssText=`left:${i*chw}px;top:${y*chw}px;width:${n*chw}px;height:${chw}px;background-size:${chw}px ${chw}px`;d.append(e);i+=n}});d.style.width=Math.max(0,W-a0)*chw+'px';d.style.height=H*chw+'px';layers.push([d,sec(b0*3),Math.max(1,W-a0)])}
   T.append(...layers.map(l=>l[0]));$('marks').append(...marks.map(m=>m[0]));document.body.style.setProperty('--rh',H*chw+'px');
 }
-let cloth=[];
+let cloth=[],HALF=0,RK=[1,1],LIFT=0,VW=0; // RK: висота партитури під час музики й поруч із листом
+const settleRoll=q=>{const x=Math.max(0,Math.min(1,(q-crown()+.15)/1.3));return calm?+(x>0):x*x*(3-2*x)}; // на останній ноті партитура осідає й дає місце листу
 const word=t=>{const a=$('go').querySelectorAll('span');a[0].nextSibling.data=' '+tx[t]+' '};
 const stop=()=>pl.stop??=Math.max(...cloth.map(c=>c[0]))+1; // риска спиняється рівно за останнім хрестиком
 /* стрічка їде, доки її кінець не дійде до правого краю; далі стоїть, а риска сама йде до останньої ноти */
 function roll2(q){
   let s=q<0?0:Math.min(stop(),at(beatAt(q)));if(calm)s=Math.floor(s/12)*12;
-  const half=document.documentElement.clientWidth/2/(chw*(+document.body.style.getPropertyValue('--rk')||1)),M=Math.max(0,stop()-half+.8),d=Math.min(6,M),x=s-M,k=x<=-d?s:x>=d?M:M-(d-x)**2/(4*d);
+  const e=settleRoll(q),rk=RK[0]+(RK[1]-RK[0])*e,half=VW/2/(chw*rk),M=Math.max(0,stop()-half+.8),d=Math.min(6,M),x=s-M,k=x<=-d?s:x>=d?M:M-(d-x)**2/(4*d);
+  if(roll2.e!==e){roll2.e=e;$('rin').style.transform=`translate(-50%,${-LIFT*(1-e)}px) scale(${rk})`}
   $('tape').style.transform=$('marks').style.transform=`translate3d(${-k*chw}px,0,0)`;$('line').style.transform=$('veil').style.transform=`translate3d(${(s-k)*chw}px,0,0)`;
   marks.forEach(m=>{const h=q>=m[1]&&q<m[2],v=q>=m[3];if(m.h!==h)m[0].classList.toggle('hot',m.h=h);const p=q>=m[2];if(m.p!==p)m[0].classList.toggle('past',m.p=p);if(m.v!==v)m[0].classList.toggle('shut',!(m.v=v))});
-  layers.forEach(l=>{if(q>l[1]+9&&!l.t)l[0].style.transition=l.t='none';l[0].classList.toggle('open',q>=l[1])});
+  layers.forEach(l=>{const o=q>=l[1],v=l[2]/9-2/BEAT,full=o&&q>l[1]+(v>0?Math.min(9,(HALF+2)/v+.3):9); // нитка вже за краєм екрана: далі не анімуємо
+    if(l.o!==o)l[0].classList.toggle('open',l.o=o);if(!!l.t!==full){l.t=full;l[0].style.transition=l[0].style.clipPath=full?'none':''}});
 }
 /* спершу запрошують літери; [ AGAIN ] – через 4 с після першого дотику або за 18 с тиші */
 let nt=0,tried=false,ready=false,ht=0,bag=[];
@@ -643,9 +661,9 @@ function feed(){const lim=ac.currentTime-t0+(FX.open?.6:2.2);while(next<ev.lengt
 const wake=ms=>Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
 /* музика починається, щойно обрано кольори */
 function begin(){
-  $('gate').hidden=true;$('sw').hidden=false;$('m').hidden=false;build();clearInterval(timer);token++;poke={};
+  $('gate').hidden=true;$('sw').hidden=!EDIT;$('m').hidden=false;build();clearInterval(timer);token++;poke={};
   if(ac.state!=='running'){state='done';draw();return} // звуку немає зовсім: показуємо готовий лист
-  st=studio(ac);t0=ac.currentTime+.7;next=0;state='play';feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
+  st=studio(ac);t0=ac.currentTime+.7;next=0;state='play';awake();feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
 }
 /* кольори: вибір на вході відкриває лист; маленький перемикач унизу змінює їх будь-коли */
 const COL=['linen','night','viburnum'];
@@ -667,7 +685,7 @@ document.querySelectorAll('#pick button').forEach(b=>b.onclick=async()=>{if(stat
   await Promise.all([wake(900),loaded,settings,new Promise(r=>setTimeout(r,650))]);if(me===token&&state==='open')begin()});
 async function toggle(){ // пауза: дотик будь-де або пробіл
   if(state==='play'){state='pause';word('RESUME');draw();await ac.suspend()}
-  else if(state==='pause'){await ac.resume();state='play';if(ready)word('AGAIN');token++;loop()}
+  else if(state==='pause'){await ac.resume();state='play';awake();if(ready)word('AGAIN');token++;loop()}
 }
 $('go').onclick=async e=>{e.stopPropagation();
   if(state==='pause')return toggle(); if(state!=='done'&&!(state==='play'&&ready))return;
@@ -698,11 +716,11 @@ function unpack(c){try{if(!/^[\w-]{6,}$/.test(c))return null;const u=[...atob(c.
   const r=[''];for(let i=0;i<o.length;i++){if(o[i]===255)r.push('');else if(o[i]===254){const l=o[++i];r[r.length-1]+=new TextDecoder().decode(new Uint8Array(o.slice(i+1,i+1+l)));i+=l}else r[r.length-1]+=AB[o[i]]??''}return r}catch{return null}}
 let mail=[],lines=1;
 const TX={
-  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'[ PIECE ]',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'some letters of your name are notes. touch them',all:'the letters of your name are notes. touch them',
-    dear:'dear',sign:'yours, Albert',msg:'— happy new year!',AGAIN:'AGAIN',RESUME:'RESUME',title:'a letter for you',col:['linen','night','viburnum'],w1:'https://en.wikipedia.org/wiki/Mykola_Leontovych',w2:'https://en.wikipedia.org/wiki/Shchedryk_(song)'},
-  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'[ ТВІР ]',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'деякі літери твого імені – ноти. торкнися їх',all:'літери твого імені – ноти. торкнися їх',
-    dear:'вітаю,',sign:'твій Альберт',msg:'– щасливого нового року!',AGAIN:'ЩЕ РАЗ',RESUME:'ДАЛІ',title:'лист для тебе',col:['льон','ніч','калина'],w1:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Леонтович_Микола_Дмитрович'),w2:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Щедрик_(Леонтович)')}};
-TX.vy={...TX.uk,hi:'Вітаю,',ther:'Вам лист',choose:'оберіть свої кольори',hint:'деякі літери Вашого імені – ноти. торкніться їх',all:'літери Вашого імені – ноти. торкніться їх',sign:'Ваш Альберт',title:'лист для Вас'};
+  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'[ MUSIC ]',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'part of this music is your name, read as notes: {}. touch the letters to hear them',more:', and so on',
+    dear:'dear',sign:'yours, Albert',msg:'— happy new year!',AGAIN:'AGAIN',RESUME:'RESUME',title:'letter from Albert',col:['linen','night','viburnum'],w1:'https://en.wikipedia.org/wiki/Mykola_Leontovych',w2:'https://en.wikipedia.org/wiki/Shchedryk_(song)'},
+  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'[ МУЗИКА ]',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'частина цієї музики\u00a0– твоє ім’я, прочитане як ноти: {}. торкнися літер, щоб почути їх',more:' і так далі',
+    dear:'вітаю,',sign:'твій Альберт',msg:'– щасливого нового року!',AGAIN:'ЩЕ РАЗ',RESUME:'ДАЛІ',title:'лист від Альберта',col:['льон','ніч','калина'],w1:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Леонтович_Микола_Дмитрович'),w2:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Щедрик_(Леонтович)')}};
+TX.vy={...TX.uk,hi:'Вітаю,',ther:'Вам лист',choose:'оберіть свої кольори',hint:'частина цієї музики\u00a0– Ваше ім’я, прочитане як ноти: {}. торкніться літер, щоб почути їх',sign:'Ваш Альберт',title:'лист від Альберта'};
 let tx=TX.en;
 function speak(k){
   tx=k==='u'?TX.uk:k==='v'?TX.vy:TX.en;uk=tx!==TX.en;document.documentElement.lang=uk?'uk':'en';document.title=tx.title;
@@ -726,6 +744,12 @@ const UMAMI='b306f09f-ee2d-4ece-9b48-d56519b2ecfe',HOME='letter.saprykin.eu';let
 try{const q=new URLSearchParams(location.search);if(q.has('me'))q.get('me')==='0'?localStorage.removeItem('umami.disabled'):localStorage.setItem('umami.disabled','1')}catch{} // ?me – не рахувати мене на цьому пристрої; ?me=0 – знову рахувати
 if(location.hostname===HOME){const t=document.createElement('script');t.defer=true;t.src='https://cloud.umami.is/script.js';t.dataset.websiteId=UMAMI;t.dataset.autoTrack='false';t.dataset.domains=HOME;t.dataset.excludeHash='true';t.onload=()=>umamiGo?.();document.head.append(t)}
 const seen=nm=>{if(location.hostname!==HOME)return;const go=()=>{umami.track(p=>({...p,url:'/'}));umami.track(p=>({...p,url:'/',name:'open',data:{name:nm}}))};window.umami?go():umamiGo=go};
+/* екран телефона не гасне, поки грає музика (де браузер це дозволяє) */
+let screenLock=null;
+async function awake(){try{const on=state==='play'&&document.visibilityState==='visible';
+  if(on&&!screenLock&&navigator.wakeLock){const w=await navigator.wakeLock.request('screen');screenLock=w;w.addEventListener('release',()=>{if(screenLock===w)screenLock=null})}
+  else if(!on&&screenLock){const w=screenLock;screenLock=null;await w.release()}}catch{screenLock=null}}
+setInterval(awake,1500);document.addEventListener('visibilitychange',awake);
 async function start(){
   clearInterval(timer);token++;const me=token;if(ac){ac.close();ac=null}
   await document.fonts.load('800 40px Name','AБ').catch(()=>{});if(me!==token)return;const nm=read();L=nm?cipher(nm):[];pl=L.length?plan(L):null;
@@ -734,7 +758,7 @@ async function start(){
   state='gate';ac=new (window.AudioContext||webkitAudioContext)();loaded=voices(ac);document.querySelectorAll('#pick b').forEach(b=>b.textContent=L.find(l=>l.on)?.ch??L[0].ch);$('whom').textContent=nm;$('gate').hidden=false;if(!window.sample)seen(nm);
 }
 setAnim(1);
-addEventListener('hashchange',start);addEventListener('resize',()=>{if(pl){build();if(state&&state!=='gate'&&state!=='open')draw()}});
+addEventListener('hashchange',start);let seenW=innerWidth;addEventListener('resize',()=>{const same=innerWidth===seenW;seenW=innerWidth;if(same&&matchMedia('(pointer:coarse)').matches)return;if(pl){build();if(state&&state!=='gate'&&state!=='open')draw()}});
 start();
 /*TUNE*/
 if(EDIT){

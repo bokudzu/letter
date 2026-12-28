@@ -530,7 +530,7 @@ function clue(){ // два приклади з самого імені: та н�
   return [a,b].filter(Boolean).sort((x,y)=>x.i-y.i).map(x=>x.k+'\u00a0–\u2060\u00a0'+x.v.replace(' ','\u00a0')).join(', ')+(c.length>2?tx.more:'');
 }
 /* «як це працює»: заголовок; далі рядки: # розділ, - пункт, решта – абзаци; *курсив* */
-const HOW={en:`How the algorithm turns a name into music
+const HOW={en:`How the algorithm weaves a name into music
 # 1. The cipher
 The algorithm reads the name letter by letter and matches each letter with one or more notes. Two historical systems are combined in the cipher: solmisation syllables (do, re, mi…) and letter names (C, D, E…). The algorithm reads R as *re*, the note D, and G simply as G. For U, the oldest reading was chosen: *ut*, the medieval name for *do*, the note C. Several readings are provided for some letters, and the algorithm chooses between them: it reads O as *do* or *sol*, B as B-flat or B natural, and S as *es* (the German name for E-flat), *si* or *sol*. It skips the letters for which it finds no note.
 # 2. Choosing the key
@@ -550,7 +550,7 @@ In the second half, the algorithm composes its own melody from the letters of th
 The algorithm gathers the notes of the name into a glissando, leads it up or down, and slows it towards the final note. For this note it looks first for the fifth degree of the scale, then the third, then the first.
 # 6. Variation
 The rules are set in advance, while some decisions are left to chance. Within these rules, the algorithm chooses anew each time the order of the letters, the durations, the moments of entry and the direction of the glissando. The listener therefore never hears the same version twice.`,
-uk:`Як алгоритм перетворює ім’я на музику
+uk:`Як алгоритм вписує ім’я в музику
 # 1. Шифр
 Алгоритм читає ім’я літера за літерою і добирає до кожної одну або кілька нот. У шифрі поєднано дві історичні системи: складову (до, ре, мі…) і літерну (c, d, e…). «Р» алгоритм читає як *ре*, «ц» як *c*, тобто до. Для м’якого знака обрано графічне прочитання: він нагадує *b*, сі-бемоль. Для деяких літер передбачено кілька прочитань, і вибір між ними робить алгоритм: «с» він читає як *соль* або *сі*, «о» – як *до* або *соль*. Літери, для яких він не знаходить ноти, він пропускає.
 # 2. Вибір тональності

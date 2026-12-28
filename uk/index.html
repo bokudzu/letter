@@ -144,7 +144,7 @@ const BARS=[1,1,1,1,1,1,1,1,1,...r(2,33),...r(2,32),...r(34,37)], NB=BARS.length
 
 /* ---------- 2. Літери → ноти ---------- */
 // Літера звучить так, як починається назва ноти: німецька/англійська літера або склад сольфеджіо. Де назв дві, прочитань теж два.
-const DE={A:[9],L:[9],B:[10,11],C:[0],D:[2,0],R:[2],E:[4],M:[4],F:[5],G:[7],H:[11],S:[3,11,7],T:[11],I:[6,1,8,3,10,5,0],O:[0,7]}, EX={Y:[4],U:[0]};
+const DE={A:[9],L:[9],B:[10,11],C:[0],D:[2,0],R:[2],E:[4],M:[4],F:[5],G:[7],H:[11],S:[3,11,7],T:[11],I:[6,1,8,3,10,5,0],O:[0,7],Ь:[10]}, EX={Y:[4],U:[0]};
 // I = «-is»: fis, cis, gis, dis, ais, eis, his. Звучать лише дієзи, що стоять при ключі тональності (ключ: тоніка, значення: їх кількість).
 const SHARPS={4:1,11:2,6:3,1:4,8:5,3:6,10:7};
 // Підпис: угорі англійська назва ноти; внизу друга назва, лише якщо верхня не починається з самої літери
@@ -154,8 +154,8 @@ const say=(l,pc)=>{if(l.b==='I')return IS[pc];const w=WHY[l.b];return [EN[pc],ty
 // Під літерою один рядок: та назва ноти, яка пояснює літеру (r → re, s → es), а якщо пояснення не треба, просто назва (g)
 // Український ключ: спершу склади (до ре мі…), далі буквені назви (a, b, h…), голосні всередині назви ноти (до/соль, ля, мі/сі), далі подібність до латинської літери (Н = h, В = b)
 const UK={Д:[0],Р:[2],М:[4],Ф:[5],С:[7,11],Л:[9],А:[9,5],Б:[10,11],Г:[11],Ґ:[7],Е:[4],Є:[4],Ц:[0],О:[0,7],Я:[9],І:[4,11],Ї:[4,11],
-  Н:[11],В:[10,11],Т:[11],У:[0],Ю:[0]}, UKX={}, // Н і В схожі на H та B; Т – ti; У, Ю – ut, давня назва «до»
-  UN=['до','','ре','','мі','фа','','соль','','ля','сі♭','сі'], UL={А:'a',Б:'b',Г:'h',Ґ:'g',Е:'e',Є:'e',Ц:'c',Н:'h',В:'b',Т:'ti',У:'ut',Ю:'ut'};
+  Н:[11],В:[10,11],Ь:[10],Т:[11],У:[0],Ю:[0]}, UKX={}, // Н і В схожі на H та B; Ь – на b, тож лише сі♭; Т – ti; У, Ю – ut, давня назва «до»
+  UN=['до','','ре','','мі','фа','','соль','','ля','сі♭','сі'], UL={А:'a',Б:'b',Г:'h',Ґ:'g',Е:'e',Є:'e',Ц:'c',Н:'h',В:'b',Ь:'b',Т:'ti',У:'ut',Ю:'ut'};
 let uk=false;
 const name1=(l,pc)=>{if(l.uk)return UN[pc]+(UL[l.uk]&&!(l.uk==='А'&&pc===5)?'\n'+UL[l.uk]:'');const [u,v]=say(l,pc);return v||(u==='b♭'?'b':u)}; // сі♭ підписуємо просто b
 const CY={А:'A',Б:'B',Ц:'C',Д:'D',Е:'E',Є:'E',Ф:'F',Ґ:'G',Г:'H',Р:'R',С:'S',Л:'L',М:'M',Т:'T',І:'I',Ї:'I',И:'I',Й:'I',О:'O',У:'U',Ю:'U',Я:'A','ß':'S'};
@@ -202,7 +202,7 @@ function plan(L){
     const main=ns.filter(x=>x.l.b!=='I'&&x.l.b!=='O'), cnt={}; main.forEach(x=>{if(x.rk.length>1)cnt[x.l.b]=(cnt[x.l.b]||0)+1});
     const both=Object.values(cnt).filter(c=>c>1).length, div=new Set(main.flatMap(x=>x.rk)).size, is=ns.length-main.length;
     const tune=ns.some(x=>x.l.b!=='O'&&x.rk.some(p=>OST.includes((p-k+24)%12))), score=(div>1?main.length:Math.min(2,ns.length)-1)+both, // I не впливає на вибір, доки в імені є хоча б дві інші ноти
-       has=[...new Set(ns.flatMap(x=>x.l.rd.length>1&&x.l.b!=='O'?x.rk.map(p=>x.l.b+p):[]))];
+       has=[...new Set(ns.flatMap(x=>x.l.rd.length>1&&x.l.b!=='O'||x.l.b==='Ь'?x.rk.map(p=>x.l.b+p):[]))];
     const cr=core(ns), {P,len}=size(cr.length), seq=r(0,P-1).flatMap(i=>read2(cr,i,0));
     const c={k,ns,score,both,tune,has,div,is,fin:Math.min(...cr.flatMap(x=>x.rk.map(p=>rank(p,k)))),tot:fit(seq,len,k,0).tot+Math.abs(k)*.4}, id=ns.map(x=>x.l.i+':'+x.rk).join();
     c.wide=new Set(cr.flatMap(x=>x.rk)).size; every.push(c); const o=sig[id]; if(!o||(c.tune-o.tune||o.fin-c.fin||o.tot-c.tot)>0) sig[id]=c;
@@ -507,7 +507,7 @@ const SOL=['do','','re','mi♭','mi','fa','','sol','','la','si♭','si'];
 function clue(){ // два приклади з самого імені: та нота, яку літера дасть на дотик; спершу пари, де літера є в назві ноти
   const c=[];L.forEach((l,i)=>{const k=l.ch.toLowerCase(),n=l.on&&pl.notes.filter(n=>n.ls.includes(l.i)).pop();if(!n||c.some(x=>x.k===k))return;
     const pc=(n.parts[1]?.ls.includes(l.i)?n.p2:n.p)%12;let v=name1(l,pc).split('\n')[0];if(/^[a-h]♭?$/.test(v))v=(uk?UN:SOL)[pc]||v;
-    const s=v[0]===k?2:v.includes(k)?1:0;if('БГҐЦНВ'.includes(l.uk||'-')&&!s)v=UL[l.uk]+' ('+v+')';if(!uk)v=EN[pc];c.push({i,k,v,s:!uk&&v[0]===k?0:s})}); // г – h (сі); англійською – назва ноти: r – d, s – g
+    const s=v[0]===k?2:v.includes(k)?1:0;if('БГҐЦНВЬ'.includes(l.uk||'-')&&!s)v=UL[l.uk]+' ('+v+')';if(!uk)v=EN[pc];c.push({i,k,v,s:!uk&&v[0]===k?0:s})}); // г – h (сі); англійською – назва ноти: r – d, s – g
   const o=[...c].sort((a,b)=>b.s-a.s),a=o[0],b=o.find(x=>x!==a&&x.v!==a.v)||o[1];
   return [a,b].filter(Boolean).sort((x,y)=>x.i-y.i).map(x=>x.k+'\u00a0–\u2060\u00a0'+x.v.replace(' ','\u00a0')).join(', ')+(c.length>2?tx.more:'');
 }

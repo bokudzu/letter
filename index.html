@@ -22,7 +22,7 @@ input{border-bottom:1px solid #000;width:20ch;max-width:100%;font-size:16px}
 section{margin-top:2.6em}
 .in{padding-left:4ch}
 /* слова: лист, поруч Леонтович, поруч – про літери й [ AGAIN ]; усі колонки починаються на одній лінії */
-#go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#hint2{display:none}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
+#go{color:var(--gold)}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#hint2{display:none}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
 #go{display:block;margin:-12px 0 calc(.45em - 12px)}#piece a{text-decoration:none}#piece a:hover,#piece a:focus-visible{text-decoration:underline}
 @media(max-width:600px){#cap{grid-template-columns:minmax(min-content,1fr) auto;gap:0 1em}#go{white-space:nowrap;text-align:left}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}#hint span{display:none}#hint2{display:block;width:0;min-width:100%;margin-top:.9em}}
 /* імʼя: антиква, решта: моноширинний */
@@ -164,6 +164,8 @@ const UK={Д:[0],Р:[2],М:[4],Ф:[5],С:[7,11],Л:[9],А:[9,5],Б:[10,11],Г:[1
   UN=['до','','ре','','мі','фа','','соль','','ля','сі♭','сі'], UL={А:'a',Б:'b',Г:'h',Ґ:'g',Е:'e',Є:'e',Ц:'c',Н:'h',В:'b',Ь:'b',Т:'ti',У:'ut',Ю:'ut'};
 let uk=false;
 const name1=(l,pc)=>{if(l.uk)return UN[pc]+(UL[l.uk]&&!(l.uk==='А'&&pc===5)?'\n'+UL[l.uk]:'');const [u,v]=say(l,pc);return v||(u==='b♭'?'b':u)}; // сі♭ підписуємо просто b
+// Підказки немає, коли літера сама виглядає як назва ноти: B – b, G – g, А – a, Н – h
+const TWIN={А:'a',а:'a',В:'b',Е:'e',е:'e',Н:'h',С:'c',с:'c'}, tip=(l,pc)=>{const n=name1(l,pc),f=TWIN[l.ch]||l.ch.normalize('NFD')[0].toLowerCase();return n.toLowerCase().split('\n').includes(f)?'':n};
 const CY={А:'A',Б:'B',Ц:'C',Д:'D',Е:'E',Є:'E',Ф:'F',Ґ:'G',Г:'H',Р:'R',С:'S',Л:'L',М:'M',Т:'T',І:'I',Ї:'I',И:'I',Й:'I',О:'O',У:'U',Ю:'U',Я:'A','ß':'S'};
 const KEY=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
 const base=c=>{const u=c.toUpperCase();return CY[u]||u.normalize('NFD')[0]};
@@ -398,6 +400,8 @@ function events(pl){
   // живий час: до 5 сотих секунди вбік на початку, рівно по сітці, коли партитура зібралася
   pl.hits.forEach(h=>{h.q=Math.max(0,h.q+(rnd()+rnd()-1)*.055/BEAT*Math.max(0,1-h.q/96))});
   pl.hits.forEach(h=>out.push({q:h.q,d:Math.min(h.d,1.5),len:h.d,p:h.p,v:.95-.4*h.q/(FROM*3),name:1,ding:1,hit:h.w,ls:h.ls}));
+  // кульмінація (такти 60–63): мелодія хору трохи гучніша, соло трохи тихіше
+  out.forEach(e=>{if(e.q>=180-.01&&e.q<192-.01){if(e.name)e.g=dB(-3);else if(e.vi===0)e.g=dB(3)}});
   return out.sort((a,b)=>a.q-b.q);
 }
 
@@ -443,7 +447,7 @@ function osc(c,type,f,t,e,to,det,lg){const o=c.createOscillator();o.type=type;o.
 const Z0=sec(NB*3-1), ZD=sec(NB*3)+2.2-Z0, melt=(a,v,w,t)=>{a.setValueCurveAtTime(Float32Array.from({length:128},(_,i)=>v*(1-i/127)**w),t,ZD)};
 function sound(c,st,e,t0){
   const t=t0+sec(e.q), end=t0+sec(e.q+e.d), f=hz(e.p), g=c.createGain(), a=g.gain;
-  if(SMP)return e.name?tone(c,st.bell,'s',e.p,t,end,1.22*e.v**.8,{melt:e.last&&t0+Z0+.06}):tone(c,st.choir,'c',e.p,t,end,1.24*e.v**.35,{melt:e.ferm&&t0+Z0+.06});
+  if(SMP)return e.name?tone(c,st.bell,'s',e.p,t,end,1.22*e.v**.8*(e.g||1),{melt:e.last&&t0+Z0+.06}):tone(c,st.choir,'c',e.p,t,end,1.24*e.v**.35*(e.g||1),{melt:e.ferm&&t0+Z0+.06});
   if(e.name){
     const rel=e.last?3:1.3, pk=(e.ding?.2:.3)*e.v, at=e.ding?.012:.35; g.connect(st.bell);
     a.setValueAtTime(0,t);a.linearRampToValueAtTime(pk,t+at);if(e.last)melt(a,pk,1.6,t0+Z0+.06);else{a.setValueAtTime(pk,Math.max(t+at+.01,end-.2));a.setTargetAtTime(0,Math.max(t+at+.02,end-.2),rel/4)}
@@ -501,7 +505,7 @@ function spread(){ // підписи під літерами розсувают�
     z.forEach(q=>{const i=q.c.querySelector('i');i.style.marginLeft=(q.x-q.x0)+'px';if(f<1)i.style.fontSize=`calc(var(--n)*${f})`})}
 }
 function put(l,seen,heat,pc){ // seen: 0–1 непрозорість; heat: 1 у мить удару, далі згасає; undefined – не звучить
-  const c=cells[l],n=pc===undefined?null:name1(L[l],pc);
+  const c=cells[l],n=pc===undefined?null:tip(L[l],pc);
   // непрозорість і вага не стрибають: наростають за кілька сотих секунди й спадають однією хвилею
   const t=performance.now(),dt=Math.min(100,t-(c.t||0)),snap=c.v===undefined||!(state==='play'||glow.on)||dt>=100, k=snap?1:1-Math.exp(-dt/38), W=400+(document.body.classList.contains('end')?400:300)*(heat||0);c.t=t;
   c.v=seen>(c.v||0)?(c.v||0)+(seen-(c.v||0))*k:seen;c.g=c.g===undefined?W:c.g+(W-c.g)*(W>c.g?k:Math.max(k*.5,snap?1:0));
@@ -559,7 +563,7 @@ function rig(){ // після кожної побудови імені
     if(ANIM===7){const N={},H={};prints.forEach(p=>N[p[1]]=(N[p[1]]||0)+1);const top=Math.max(...Object.values(N)),step=Math.min(em*.3,Math.max(4,(ink.floor-em*1.9)/top));prints.forEach(p=>{p[5]=ink.floor-em*.3-step*(H[p[1]]||0);H[p[1]]=(H[p[1]]||0)+1})}}
 }
 function show(l,on,pc){ // без жодної плавності
-  const c=cells[l],b=c.firstChild,n=pc===undefined?null:name1(L[l],pc);c.v=1;c.g=400;if(c.o!=='1'){c.o='1';c.style.opacity='1'}c.classList.remove('no','hot');if(c.w!==400){c.w=400;c.style.fontWeight=400}
+  const c=cells[l],b=c.firstChild,n=pc===undefined?null:tip(L[l],pc);c.v=1;c.g=400;if(c.o!=='1'){c.o='1';c.style.opacity='1'}c.classList.remove('no','hot');if(c.w!==400){c.w=400;c.style.fontWeight=400}
   if(c.on!==on){c.on=on;b.style.visibility=on?'visible':'hidden';c.classList.toggle('shut',!on)}
   c.classList.toggle('tag',!!n);if(n&&c.pc!==pc){c.pc=pc;c.lastChild.textContent=n}
 }

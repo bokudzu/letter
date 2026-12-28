@@ -800,7 +800,8 @@ const ASSETS='../assets/';
 const UMAMI='b306f09f-ee2d-4ece-9b48-d56519b2ecfe',HOME='letter.saprykin.eu';let umamiGo=null;
 try{const q=new URLSearchParams(location.search);if(q.has('me'))q.get('me')==='0'?localStorage.removeItem('umami.disabled'):localStorage.setItem('umami.disabled','1')}catch{} // ?me – не рахувати мене на цьому пристрої; ?me=0 – знову рахувати
 if(location.hostname===HOME){const t=document.createElement('script');t.defer=true;t.src='https://cloud.umami.is/script.js';t.dataset.websiteId=UMAMI;t.dataset.autoTrack='false';t.dataset.domains=HOME;t.dataset.excludeHash='true';t.onload=()=>umamiGo?.();document.head.append(t)}
-const seen=nm=>{if(location.hostname!==HOME)return;const go=()=>{umami.track(p=>({...p,url:'/'}));umami.track(p=>({...p,url:'/',name:'open',data:{name:nm}}))};window.umami?go():umamiGo=go};
+const seen=nm=>{if(location.hostname!==HOME)return;const url='/'+nm.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,''),go=()=>{umami.track(p=>({...p,url,title:nm}));umami.track(p=>({...p,url,title:nm,name:'open',data:{name:nm}}))}; // у списку сторінок Umami: /христю-мельник; у справжню адресу імʼя не потрапляє
+  window.umami?go():umamiGo=go};
 /* екран телефона не гасне, поки грає музика (де браузер це дозволяє) */
 let screenLock=null;
 async function awake(){try{const on=state==='play'&&document.visibilityState==='visible';

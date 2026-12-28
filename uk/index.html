@@ -48,7 +48,7 @@ section{margin-top:2.6em}
 /* пояснення алгоритму: окремий аркуш поверх листа */
 .how{display:inline;padding:6px 0;margin:-6px 0;text-align:left;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
 #how{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0 28px 64px;overflow:auto;overscroll-behavior:contain;background:var(--cloth);color:var(--one)}#how::backdrop{background:none}
-#howtext{max-width:68ch;margin:0 auto}#how h2{margin:0 0 .9em;font:400 clamp(28px,4vw,46px)/1.16 Name,Georgia,serif;color:var(--other);text-wrap:balance}#how h3{margin:2.1em 0 .5em;font:inherit;color:var(--tail,var(--other))}#how p+p,#how ul+p{margin-top:.8em}#how ul{list-style:none;margin:.8em 0;padding:0}#how li{padding-left:2.2ch;margin:.25em 0;background:var(--xs) 0 .5em/.62em .62em no-repeat}
+#howtext{max-width:68ch;margin:0 auto}#how h3{margin:2.1em 0 .5em;font:inherit;color:var(--tail,var(--other))}#how p+p,#how ul+p{margin-top:.8em}#how ul{list-style:none;margin:.8em 0;padding:0}#how li{padding-left:2.2ch;margin:.25em 0;background:var(--xs) 0 .5em/.62em .62em no-repeat}
 #howbar{position:sticky;top:0;z-index:1;margin:0 -28px;padding:28px 28px 12px;text-align:right;background:var(--cloth)}#howx{position:relative;display:inline-block;margin:0;padding:.32em 1ch;line-height:1.3;border:1px solid;color:var(--tail,var(--other))}#howx::after{content:"";position:absolute;inset:-9px}@media(max-width:600px){#how{padding:0 18px 56px}#howbar{margin:0 -18px;padding:16px 18px 10px}}
 /* золота нитка: нота, що звучить у готовому листі, і її літера міняють колір на золотий і плавно вертаються до свого */
 :root,[data-c=linen]{--gold:#c97a00;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23c97a00' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=night]{--gold:#ffc23d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc23d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=viburnum]{--gold:#ffc83d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc83d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}
@@ -531,9 +531,8 @@ function clue(){ // два приклади з самого імені: та н�
   const o=[...c].sort((a,b)=>b.s-a.s),a=o[0],b=o.find(x=>x!==a&&x.v!==a.v)||o[1];
   return [a,b].filter(Boolean).sort((x,y)=>x.i-y.i).map(x=>x.k+'\u00a0–\u2060\u00a0'+x.v.replace(' ','\u00a0')).join(', ')+(c.length>2?tx.more:'');
 }
-/* «як це працює»: заголовок; далі рядки: # розділ, - пункт, решта – абзаци; *курсив* */
-const HOW={en:`How the algorithm weaves a name into music
-# 1. The cipher
+/* «як це працює»: рядки: # розділ, - пункт, решта – абзаци; *курсив* */
+const HOW={en:`# 1. The cipher
 The algorithm reads the name letter by letter and matches each letter with one or more notes. Two historical systems are combined in the cipher: solmisation syllables (do, re, mi…) and letter names (C, D, E…). The algorithm reads R as *re*, the note D, and G simply as G. For U, the oldest reading was chosen: *ut*, the medieval name for *do*, the note C. Several readings are provided for some letters, and the algorithm chooses between them: it reads O as *do* or *sol*, B as B-flat or B natural, and S as *es* (the German name for E-flat), *si* or *sol*. It skips the letters for which it finds no note.
 # 2. Choosing the key
 The algorithm goes through all twelve minor keys in which the piece can sound. In each key it discards the readings that fall outside the natural minor scale and evaluates the rest. It checks:
@@ -552,8 +551,7 @@ In the second half, the algorithm composes its own melody from the letters of th
 The algorithm gathers the notes of the name into a glissando, leads it up or down, and slows it towards the final note. For this note it looks first for the fifth degree of the scale, then the third, then the first.
 # 6. Variation
 The rules are set in advance, while some decisions are left to chance. Within these rules, the algorithm chooses anew each time the order of the letters, the durations, the moments of entry and the direction of the glissando. The listener therefore never hears the same version twice.`,
-uk:`Як алгоритм вписує ім’я в музику
-# 1. Шифр
+uk:`# 1. Шифр
 Алгоритм читає ім’я літера за літерою і добирає до кожної одну або кілька нот. У шифрі поєднано дві історичні системи: складову (до, ре, мі…) і літерну (c, d, e…). «Р» алгоритм читає як *ре*, «ц» як *c*, тобто до. Для м’якого знака обрано графічне прочитання: він нагадує *b*, сі-бемоль. Для деяких літер передбачено кілька прочитань, і вибір між ними робить алгоритм: «с» він читає як *соль* або *сі*, «о» – як *до* або *соль*. Літери, для яких він не знаходить ноти, він пропускає.
 # 2. Вибір тональності
 Алгоритм перебирає усі дванадцять мінорних тональностей, в яких може звучати твір. У кожній він відкидає прочитання літер, які не належать до натурального звукоряду, а решту оцінює. Він перевіряє:
@@ -574,8 +572,8 @@ uk:`Як алгоритм вписує ім’я в музику
 Правила задано заздалегідь, а частину рішень залишено випадковості. У межах цих правил алгоритм щоразу наново обирає порядок літер, тривалості, моменти вступу й напрям глісандо. Тому слухач ніколи не чує двічі ту саму версію.`};
 function explain(){
   const D=$('how'),A=$('howtext'),el=(t,s)=>{const e=document.createElement(t);s.split('*').forEach((x,i)=>{if(i%2){const m=document.createElement('em');m.textContent=x;e.append(m)}else e.append(x)});return e};
-  A.textContent='';let ul=null;HOW[uk?'uk':'en'].split('\n').forEach((s,i)=>{if(s.startsWith('- ')){if(!ul)A.append(ul=document.createElement('ul'));ul.append(el('li',s.slice(2)));return}ul=null;A.append(...!i?[el('h2',s),el('p',tx.intro.replace('{}',clue().replace(/\u00a0\((.+?)\)/g,'/$1')))]:[s.startsWith('# ')?el('h3',s.slice(2)):el('p',s)])});
-  $('howx').textContent=uk?'закрити':'close';D.setAttribute('aria-label',A.firstChild.textContent);D.showModal();D.scrollTop=0;
+  A.replaceChildren(el('p',tx.intro.replace('{}',clue().replace(/\u00a0\((.+?)\)/g,'/$1'))));let ul=null;HOW[uk?'uk':'en'].split('\n').forEach(s=>{if(s.startsWith('- ')){if(!ul)A.append(ul=document.createElement('ul'));ul.append(el('li',s.slice(2)));return}ul=null;A.append(s.startsWith('# ')?el('h3',s.slice(2)):el('p',s))});
+  $('howx').textContent=uk?'закрити':'close';D.setAttribute('aria-label',uk?'як це працює':'how it works');D.showModal();D.scrollTop=0;
 }
 $('howx').onclick=()=>$('how').close();
 const howLink=()=>{const b=document.createElement('button');b.className='how';b.textContent=uk?'як це працює':'how it works';b.onclick=e=>{e.stopPropagation();explain()};return b};

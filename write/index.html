@@ -41,7 +41,7 @@ const T={'':{n:'Boris Loginov',m:'— happy new year!',d:'dear',s:'yours, Albert
   u:{n:'Олено',m:'– щасливого нового року!',d:'вітаю,',s:'твій Альберт',g:n=>`Привіт, ${n}! Тобі лист від Альберта`,q:['дорога','дорогий','люба','любий']},
   v:{n:'Олено Петрівно',m:'– щасливого нового року!',d:'вітаю,',s:'Ваш Альберт',g:n=>`Вітаю, ${n}! Вам лист від Альберта`,q:['дорога','дорогий','шановна','шановний']}},NAMES={'':'English',u:'українська, на «ти»',v:'українська, на «Ви»'};
 const MO=['January','February','March','April','May','June','July','August','September','October','November','December'],MU=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],TD=new Date();
-const WHEN=v=>{const c=v?'Берлін, ':'Berlin, ',mo=v?'грудень 2026':'December 2026',day=TD.getDate()+' '+(v?MU:MO)[TD.getMonth()]+' '+TD.getFullYear();return [c+mo,c+day,day,mo]}; // перша – типова
+const WHEN=v=>{const c=v?'Берлін, ':'Berlin, ',mo=v?'грудень 2026':'December 2026',day=TD.getDate()+' '+(v?MU:MO)[TD.getMonth()]+' '+TD.getFullYear();return [c+mo,c+day,day,mo]}; // друга, сьогоднішня, – типова у формі; перша – та, що в листі без дати в посиланні
 /* супровідний лист для пошти */
 const MAIL={'':['Merry Christmas and a Happy New Year!',n=>`Dear ${n.split(' ')[0]},`,'Together with Mykola Leontovych, I\'ve prepared a little musical thingy for you. Here it is:','(best with the sound on)'],
   u:['З Різдвом і Новим роком!',n=>`Привіт, ${n}!`,'Ми з Миколою Леонтовичем підготували для тебе маленьку музичну штуку. Ось вона:','(краще зі звуком)'],
@@ -53,7 +53,7 @@ const ONW='And onwards to new adventures!',BITS={'':[ONW],
 const lines=()=>$('m').value.split('\n').map(x=>x.trim());
 let lang='';
 const seal=f=>{let c;do c=pack(f);while(/[-_]$/.test(c));return c}; // поштові програми гублять «-» і «_» у кінці посилання
-function tongue(v,first){const was=T[lang].d,old=lang;lang=v;const t=T[v];if($('d').value.trim()===was)$('d').value=t.d;if(first||WHEN(old).includes($('t').value.trim()))$('t').value=WHEN(v)[first?0:WHEN(old).indexOf($('t').value.trim())];$('tq').innerHTML=WHEN(v).map(x=>`<button>${x}</button>`).join('');document.querySelectorAll('#lang button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);b.textContent=(on?'[x] ':'[ ] ')+NAMES[b.dataset.v]});
+function tongue(v,first){const was=T[lang].d,old=lang;lang=v;const t=T[v];if($('d').value.trim()===was)$('d').value=t.d;if(first||WHEN(old).includes($('t').value.trim()))$('t').value=WHEN(v)[first?1:WHEN(old).indexOf($('t').value.trim())];$('tq').innerHTML=WHEN(v).map(x=>`<button>${x}</button>`).join('');document.querySelectorAll('#lang button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);b.textContent=(on?'[x] ':'[ ] ')+NAMES[b.dataset.v]});
   for(const k of ['n','m','s'])$(k).placeholder=t[k];$('voc').hidden=!v;
   $('quick').innerHTML=[t.d,...(t.q||[])].map(x=>`<button>${x}</button>`).join('');
   $('mq').innerHTML=BITS[v].map(x=>`<button data-x="${x}"></button>`).join('');$('sq').innerHTML=(SIGN[v]||[]).map(x=>`<button>${x}</button>`).join('');make()}

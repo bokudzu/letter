@@ -12,15 +12,15 @@ textarea{min-height:7.5em}.two{display:grid;grid-template-columns:1fr 1fr;gap:24
 button,a.b{display:inline-block;font:inherit;color:inherit;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:none;margin-right:3ch}button:hover,a.b:hover{text-decoration:underline}
 #link{user-select:all;overflow-wrap:anywhere;border-top:1px solid #000;border-bottom:1px solid #000;padding:10px 0;margin:8px 0}
 #see{border-left:1px solid #000;padding-left:2ch;overflow-wrap:anywhere}#see b{display:block;font:400 34px/1.3 Georgia,serif}#see p{min-height:1.6em}
-.pick button[aria-pressed=true]{color:var(--red)}.pick button{margin-right:2.5ch}.dim{color:#666}
+.pick button[aria-pressed=true]{color:var(--red)}.pick button{margin-right:2.5ch}.dim{color:#666}#mq button{display:block;text-align:left;margin:0}
 .warn{color:var(--red)}[hidden]{display:none}
 </style></head><body><main>
 <h1>Написати листа</h1>
 <section class="pick"><p>мова листа</p><div id="lang"><button data-v="" aria-pressed="true"></button><button data-v="u"></button><button data-v="v"></button></div></section>
 <section><label for="d">звернення</label><input id="d" maxlength="40" autocomplete="off"><p id="nod" class="dim" hidden>порожньо: лист почнеться з імені</p><div id="quick" class="pick"></div></section>
 <section><label for="n">імʼя</label><input id="n" maxlength="40" autocomplete="off" placeholder="Boris Loginov"><p id="voc" class="dim" hidden>у кличному відмінку: Олено, Борисе, Маріє</p><p id="w" class="warn" aria-live="polite"></p></section>
-<section><label for="m">повідомлення людині</label><textarea id="m" placeholder="— happy new year!"></textarea><p id="cnt"></p></section>
-<section><label for="s">підпис</label><input id="s" maxlength="60" autocomplete="off" placeholder="yours, Albert"></section>
+<section><label for="m">повідомлення людині</label><textarea id="m" placeholder="— happy new year!"></textarea><p id="cnt"></p><div id="mq" class="pick"></div></section>
+<section><label for="s">підпис</label><input id="s" maxlength="60" autocomplete="off" placeholder="yours, Albert"><div id="sq" class="pick"></div></section>
 <section><label for="t">місце й дата</label><input id="t" maxlength="40" autocomplete="off"><p id="not" class="dim" hidden>порожньо: дати в листі не буде</p><div id="tq" class="pick"></div></section>
 <section id="res" hidden><p>[ ЯК ЦЕ СТОЯТИМЕ ]</p><br><div id="see"></div>
 <br><p>[ ПОСИЛАННЯ ]</p><p id="link"></p><button id="cp">[ СКОПІЮВАТИ ]</button><a class="b" id="go" target="_blank" rel="noopener">[ ВІДКРИТИ НА САЙТІ ]</a>
@@ -46,12 +46,19 @@ const WHEN=v=>{const c=v?'Берлін, ':'Berlin, ',mo=v?'грудень 2026':
 const MAIL={'':['Merry Christmas and a Happy New Year!',n=>`Dear ${n.split(' ')[0]},`,'Together with Mykola Leontovych, I\'ve prepared a little musical thingy for you. Here it is:','(best with the sound on)'],
   u:['З Різдвом і Новим роком!',n=>`Привіт, ${n}!`,'Ми з Миколою Леонтовичем підготували для тебе маленьку музичну штуку. Ось вона:','(краще зі звуком)'],
   v:['З Різдвом і Новим роком!',n=>`Вітаю, ${n}!`,'Ми з Миколою Леонтовичем підготували для Вас маленьку музичну річ. Ось вона:','(краще зі звуком)']};
+/* готові фрази Альберта: дотик додає рядок у кінець повідомлення, ще один дотик прибирає */
+const ONW='And onwards to new adventures!',BITS={'':[ONW],
+  u:['Ціную тебе в своєму житті.','Дякую тобі за тебе!','З Різдвом і з прийдешнім!','Най наступний рік принесе мир – в душі і вдома.',ONW,'Обіймаю'],
+  v:['Ціную Вас у своєму житті.','Дякую Вам за Вас!','З Різдвом і з прийдешнім!','Най наступний рік принесе мир – в душі і вдома.',ONW,'Обіймаю']},SIGN={u:['Твій, Ал','твій Альберт']};
+const lines=()=>$('m').value.split('\n').map(x=>x.trim());
 let lang='';
 const seal=f=>{let c;do c=pack(f);while(/[-_]$/.test(c));return c}; // поштові програми гублять «-» і «_» у кінці посилання
 function tongue(v,first){const was=T[lang].d,old=lang;lang=v;const t=T[v];if($('d').value.trim()===was)$('d').value=t.d;if(first||WHEN(old).includes($('t').value.trim()))$('t').value=WHEN(v)[first?0:WHEN(old).indexOf($('t').value.trim())];$('tq').innerHTML=WHEN(v).map(x=>`<button>${x}</button>`).join('');document.querySelectorAll('#lang button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);b.textContent=(on?'[x] ':'[ ] ')+NAMES[b.dataset.v]});
   for(const k of ['n','m','s'])$(k).placeholder=t[k];$('voc').hidden=!v;
-  $('quick').innerHTML=[t.d,...(t.q||[])].map(x=>`<button>${x}</button>`).join('');make()}
+  $('quick').innerHTML=[t.d,...(t.q||[])].map(x=>`<button>${x}</button>`).join('');
+  $('mq').innerHTML=BITS[v].map(x=>`<button data-x="${x}"></button>`).join('');$('sq').innerHTML=(SIGN[v]||[]).map(x=>`<button>${x}</button>`).join('');make()}
 function make(){
+  const L=lines();document.querySelectorAll('#mq button').forEach(b=>{const on=L.includes(b.dataset.x);b.setAttribute('aria-pressed',on);b.textContent=(on?'[x] ':'[+] ')+b.dataset.x});
   const n=$('n').value.replace(/\s+/g,' ').trim(),m=$('m').value.replace(/\r/g,'').trim(),d=$('d').value.trim(),s=$('s').value.trim();
   const w=$('t').value.trim();$('nod').hidden=!!d;$('not').hidden=!!w;
   $('cnt').textContent=m?'знаків: '+m.length+(m.length>300?' (довгувато, краще до 300)':''):'';
@@ -67,6 +74,9 @@ $('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($(
 $('lang').onclick=e=>{const b=e.target.closest('button');if(b)tongue(b.dataset.v)};
 $('quick').onclick=e=>{const b=e.target.closest('button');if(b){$('d').value=b.textContent;make()}};
 $('tq').onclick=e=>{const b=e.target.closest('button');if(b){$('t').value=b.textContent;make()}};
+$('mq').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=b.dataset.x,v=$('m').value;
+  $('m').value=lines().includes(x)?v.split('\n').filter(l=>l.trim()!==x).join('\n'):(v.trim()?v.replace(/\s+$/,'')+'\n':'')+x;make()};
+$('sq').onclick=e=>{const b=e.target.closest('button');if(b){$('s').value=b.textContent;make()}};
 tongue('',1);
 }
 </script></body></html>

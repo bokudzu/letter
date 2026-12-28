@@ -36,7 +36,7 @@ function pack(f){f=[...f];while(f.length>1&&!f[f.length-1])f.pop();const o=[];f.
 function unpack(c){try{if(!/^[\w-]{6,}$/.test(c))return null;const u=[...atob(c.replace(/-/g,'+').replace(/_/g,'/'))].map(x=>x.charCodeAt(0)),[a,b,...o]=stir(u.slice(1),u[0]);if(sum(o)!==a*256+b)return null;
   const r=[''];for(let i=0;i<o.length;i++){if(o[i]===255)r.push('');else if(o[i]===254){const l=o[++i];r[r.length-1]+=new TextDecoder().decode(new Uint8Array(o.slice(i+1,i+1+l)));i+=l}else r[r.length-1]+=AB[o[i]]??''}return r}catch{return null}}
 
-const $=i=>document.getElementById(i),NOTES='abcdefghilmorstабцдеєфґгрслмтіїийоуюя',NUK='абвгґдеєіїлмнорстуфцюя';
+const $=i=>document.getElementById(i),NOTES='abcdefghilmorstабцдеєфґгрслмтіїийоуюяь',NUK='абвгґдеєіїлмнорстуфцюяь';
 const T={'':{n:'Boris Loginov',m:'— happy new year!',d:'dear',s:'yours, Albert',g:n=>`Hello, ${n}! There’s a letter for you from Albert`},
   u:{n:'Олено',m:'– щасливого нового року!',d:'вітаю,',s:'твій Альберт',g:n=>`Привіт, ${n}! Тобі лист від Альберта`,q:['дорога','дорогий','люба','любий']},
   v:{n:'Олено Петрівно',m:'– щасливого нового року!',d:'вітаю,',s:'Ваш Альберт',g:n=>`Вітаю, ${n}! Вам лист від Альберта`,q:['дорога','дорогий','шановна','шановний']}},NAMES={'':'English',u:'українська, на «ти»',v:'українська, на «Ви»'};

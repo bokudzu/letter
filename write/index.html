@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="uk"><head><meta charset="utf-8"><title>Написати листа</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light;--red:#c4122f}*{box-sizing:border-box}
+body{margin:0;padding:36px 22px 60px;background:#fff;color:#000;font:15px/1.6 Menlo,Consolas,"DejaVu Sans Mono","Courier New",monospace}
+main{max-width:620px;margin:auto}h1,p{margin:0;font:inherit}section{margin-top:2em}
+label{display:block}input,textarea{display:block;width:100%;font:inherit;font-size:16px;color:inherit;background:none;border:0;border-bottom:1px solid #000;border-radius:0;padding:8px 0;resize:vertical}
+textarea{min-height:7.5em}.two{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+::placeholder{color:#767676}:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+button,a.b{display:inline-block;font:inherit;color:inherit;background:none;border:0;padding:10px 0;min-height:44px;cursor:pointer;text-decoration:none;margin-right:3ch}button:hover,a.b:hover{text-decoration:underline}
+#link{user-select:all;overflow-wrap:anywhere;border-top:1px solid #000;border-bottom:1px solid #000;padding:10px 0;margin:8px 0}
+#see{border-left:1px solid #000;padding-left:2ch;overflow-wrap:anywhere}#see b{display:block;font:400 34px/1.3 Georgia,serif}#see p{min-height:1.6em}
+.pick button[aria-pressed=true]{color:var(--red)}.pick button{margin-right:2.5ch}.dim{color:#666}
+.warn{color:var(--red)}[hidden]{display:none}
+</style></head><body><main>
+<h1>Написати листа</h1>
+<section class="pick"><p>мова листа</p><div id="lang"><button data-v="" aria-pressed="true"></button><button data-v="u"></button><button data-v="v"></button></div></section>
+<section><label for="d">звернення</label><input id="d" maxlength="40" autocomplete="off"><p id="nod" class="dim" hidden>порожньо: лист почнеться з імені</p><div id="quick" class="pick"></div></section>
+<section><label for="n">імʼя</label><input id="n" maxlength="40" autocomplete="off" placeholder="Boris Loginov"><p id="voc" class="dim" hidden>у кличному відмінку: Олено, Борисе, Маріє</p><p id="w" class="warn" aria-live="polite"></p></section>
+<section><label for="m">повідомлення людині</label><textarea id="m" placeholder="— happy new year!"></textarea><p id="cnt"></p></section>
+<section><label for="s">підпис</label><input id="s" maxlength="60" autocomplete="off" placeholder="yours, Albert"></section>
+<section><label for="t">місце й дата</label><input id="t" maxlength="40" autocomplete="off"><p id="not" class="dim" hidden>порожньо: дати в листі не буде</p><div id="tq" class="pick"></div></section>
+<section id="res" hidden><p>[ ЯК ЦЕ СТОЯТИМЕ ]</p><br><div id="see"></div>
+<br><p>[ ПОСИЛАННЯ ]</p><p id="link"></p><button id="cp">[ СКОПІЮВАТИ ]</button><a class="b" id="go" target="_blank" rel="noopener">[ ВІДКРИТИ НА САЙТІ ]</a></section>
+</main><script>
+{
+const SITE='https://letter.saprykin.eu/';
+/* Лист у посиланні: імʼя, повідомлення, звернення, підпис → байти → перемішані → знаки. Нічого не зберігається і нікуди не надсилається. */
+const AB=[...'\n abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789.,!?:;-–—\'’"«»()…абвгґдеєжзиіїйклмнопрстуфхцчшщьюяАБВГҐДЕЄЖЗИІЇЙКЛМНОПРСТУФХЦЧШЩЬЮЯыэъёäöüßÄÖÜéèáàçñóíšžčłńśżąęõåøæ♥♪'];
+const stir=(u,n)=>{let x=(n*2654435761)>>>0;return u.map(b=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return b^(x&255)})}, sum=o=>o.reduce((a,b)=>(a*31+b+1)%65521,7);
+function pack(f){f=[...f];while(f.length>1&&!f[f.length-1])f.pop();const o=[];f.forEach((s,i)=>{if(i)o.push(255);for(const c of s){const j=AB.indexOf(c);if(j>=0)o.push(j);else{const b=new TextEncoder().encode(c);o.push(254,b.length,...b)}}});
+  const s=sum(o),n=1+Math.floor(Math.random()*254);return btoa(String.fromCharCode(n,...stir([s>>8,s&255,...o],n))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function unpack(c){try{if(!/^[\w-]{6,}$/.test(c))return null;const u=[...atob(c.replace(/-/g,'+').replace(/_/g,'/'))].map(x=>x.charCodeAt(0)),[a,b,...o]=stir(u.slice(1),u[0]);if(sum(o)!==a*256+b)return null;
+  const r=[''];for(let i=0;i<o.length;i++){if(o[i]===255)r.push('');else if(o[i]===254){const l=o[++i];r[r.length-1]+=new TextDecoder().decode(new Uint8Array(o.slice(i+1,i+1+l)));i+=l}else r[r.length-1]+=AB[o[i]]??''}return r}catch{return null}}
+
+const $=i=>document.getElementById(i),NOTES='abcdefghilmorstабцдеєфґгрслмтіїийоуюя',NUK='абвгґдеєіїлмнорстуфцюя';
+const T={'':{n:'Boris Loginov',m:'— happy new year!',d:'dear',s:'yours, Albert',g:n=>`Hello, ${n}! There’s a letter for you from Albert`},
+  u:{n:'Олено',m:'– щасливого нового року!',d:'вітаю,',s:'твій Альберт',g:n=>`Привіт, ${n}! Тобі лист від Альберта`,q:['дорога','дорогий','люба','любий']},
+  v:{n:'Олено Петрівно',m:'– щасливого нового року!',d:'вітаю,',s:'Ваш Альберт',g:n=>`Вітаю, ${n}! Вам лист від Альберта`,q:['дорога','дорогий','шановна','шановний']}},NAMES={'':'English',u:'українська, на «ти»',v:'українська, на «Ви»'};
+const MO=['January','February','March','April','May','June','July','August','September','October','November','December'],MU=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],TD=new Date();
+const WHEN=v=>[...(v?['Берлін, грудень 2026','грудень 2026']:['Berlin, December 2026','December 2026']),TD.getDate()+' '+(v?MU:MO)[TD.getMonth()]+' '+TD.getFullYear()];
+let lang='';
+function tongue(v,first){const was=T[lang].d,old=lang;lang=v;const t=T[v];if($('d').value.trim()===was)$('d').value=t.d;if(first||WHEN(old).includes($('t').value.trim()))$('t').value=WHEN(v)[first?0:WHEN(old).indexOf($('t').value.trim())];$('tq').innerHTML=WHEN(v).map(x=>`<button>${x}</button>`).join('');document.querySelectorAll('#lang button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);b.textContent=(on?'[x] ':'[ ] ')+NAMES[b.dataset.v]});
+  for(const k of ['n','m','s'])$(k).placeholder=t[k];$('voc').hidden=!v;
+  $('quick').innerHTML=[t.d,...(t.q||[])].map(x=>`<button>${x}</button>`).join('');make()}
+function make(){
+  const n=$('n').value.replace(/\s+/g,' ').trim(),m=$('m').value.replace(/\r/g,'').trim(),d=$('d').value.trim(),s=$('s').value.trim();
+  const w=$('t').value.trim();$('nod').hidden=!!d;$('not').hidden=!!w;
+  $('cnt').textContent=m?'знаків: '+m.length+(m.length>300?' (довгувато, краще до 300)':''):'';
+  $('res').hidden=!n;if(!n){$('w').textContent='';return}
+  const k=[...(lang?n.toLowerCase():n.toLowerCase().normalize('NFD'))].filter(c=>(lang?NUK:NOTES).includes(c));$('w').textContent=k.length<2?'у цьому імені майже немає літер, що стають нотами':'';
+  const P=t=>{const p=document.createElement('p');p.textContent=t;return p},b=document.createElement('b');b.textContent=n+(lang?',':'');
+  const t=T[lang];$('see').replaceChildren(P(t.g(n)),P(''),...(d?[P(d)]:[]),b,...(m||t.m).split('\n').map(P),P(''),P(s||t.s),...(w?[P(w)]:[]));
+  $('link').textContent=$('go').href=SITE+(lang?'uk/':'')+"#"+pack([n,m,d===t.d?'':d||'\u00a0',s,lang,w===WHEN(lang)[0]?'':w||'\u00a0']);
+}
+document.querySelectorAll('input,textarea').forEach(e=>e.oninput=make);
+$('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').textContent)}catch{ok=false;getSelection().selectAllChildren($('link'))}$('cp').textContent=ok?'[ СКОПІЙОВАНО ]':'[ ВИДІЛЕНО, СКОПІЮЙ ]';setTimeout(()=>$('cp').textContent='[ СКОПІЮВАТИ ]',1800)};
+$('lang').onclick=e=>{const b=e.target.closest('button');if(b)tongue(b.dataset.v)};
+$('quick').onclick=e=>{const b=e.target.closest('button');if(b){$('d').value=b.textContent;make()}};
+$('tq').onclick=e=>{const b=e.target.closest('button');if(b){$('t').value=b.textContent;make()}};
+tongue('',1);
+}
+</script></body></html>

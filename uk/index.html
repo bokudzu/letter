@@ -22,9 +22,9 @@ input{border-bottom:1px solid #000;width:20ch;max-width:100%;font-size:16px}
 section{margin-top:2.6em}
 .in{padding-left:4ch}
 /* слова: лист, поруч Леонтович, поруч – про літери й [ AGAIN ]; усі колонки починаються на одній лінії */
-#go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#hint span{display:block;margin-top:.9em}#hint2{display:none}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
+#go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#hint span{display:block;margin-top:.9em}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
 #go{display:flex;align-items:center;gap:1ch;width:max-content;position:relative;border:1px solid;line-height:1.3;padding:.32em 1ch;margin:calc(-.17em - 1px) 0 .6em}#go span{display:none}#go::before{content:"";width:.6em;height:.72em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}#go::after{content:"";position:absolute;inset:-9px}#go:hover{text-decoration:none}@media(hover:hover){#go:hover{background:var(--tail,var(--other));color:var(--cloth);border-color:var(--tail,var(--other))}}#piece a{text-decoration:none}#piece a:hover,#piece a:focus-visible{text-decoration:underline}
-@media(max-width:600px){#cap{grid-template-columns:minmax(min-content,1fr) auto;gap:0 1em}#go{white-space:nowrap;text-align:left}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}#hint span{display:none}#hint2{display:block;width:0;min-width:100%;margin-top:.9em}}
+@media(max-width:600px){#cap{grid-template-columns:min-content minmax(min-content,1fr);gap:0 1em}#go{white-space:nowrap;text-align:left}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#piece{order:1}#tch{order:2}#sign{overflow-wrap:break-word;max-width:45vw}}
 /* імʼя: антиква, решта: моноширинний */
 #name{margin:.5em 0 1em}
 .w{display:flex;padding-bottom:calc(var(--n)*2.4 + var(--s)*var(--nk,1)*.1);margin-left:calc(var(--s)*var(--nk,1)*-.06)}
@@ -114,7 +114,7 @@ body.end #name .c.on.gold{color:var(--gold)!important;transition-duration:.09s}
 <h1 id="name"></h1>
 <div id="cap">
 <div id="let"><div id="says"></div><p class="late l2" id="sign">yours, Albert</p><p class="late l2" id="when">Berlin, December 2026</p></div>
-<div class="late l3" id="piece"><p class="hd" id="hd">music</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p><p id="hint2"></p></div>
+<div class="late l3" id="piece"><p class="hd" id="hd">music</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p></div>
 <div id="tch"><button id="go" class="late l3"><span>[</span> AGAIN <span>]</span></button><p class="late l3" id="hint"></p></div>
 </div>
 <section id="score"><div id="roll" aria-hidden="true"><div id="rin"><div id="tape"></div><div id="marks"></div><div id="veil"></div><div id="line"></div></div></div></section>
@@ -578,8 +578,8 @@ function explain(){
 $('howx').onclick=()=>$('how').close();
 const howLink=()=>{const b=document.createElement('button');b.className='how';b.textContent=uk?'як це працює':'how it works';b.onclick=e=>{e.stopPropagation();explain()};return b};
 function settle(){
-  const [h1,h2]=(tx.hint+(matchMedia('(hover:hover) and (pointer:fine)').matches?tx.score:tx.score2)).split('|'),more=document.createElement('span'); // на телефоні друга частина опису стоїть під Леонтовичем
-  more.textContent=$('hint2').textContent=h2;$('hint').replaceChildren(h1,howLink(),more);
+  const [h1,h2]=(tx.hint+(matchMedia('(hover:hover) and (pointer:fine)').matches?tx.score:tx.score2)).split('|'),more=document.createElement('span');
+  more.textContent=h2;$('hint').replaceChildren(h1,howLink(),more);
   pl.seq=null;stay={}; const g=pl.notes.filter(n=>n.kind==='gliss'), z=crown(), a=g.length?sec(g[0].s):z-.6;
   g.forEach(n=>n.ls.forEach(l=>stay[l]??=sec(n.s))); const rest=L.filter(l=>l.ch!==' '&&stay[l.i]===undefined).map(l=>l.i); rest.forEach((l,i)=>stay[l]=a+(z-a)*(i+1)/rest.length);
 }
@@ -850,7 +850,7 @@ function read(){ // порожнє повідомлення: «— happy new yea
   const h=(EDIT&&window.sample||location.hash.slice(1)||(EDIT?'7mgp2ykEP6zRa05rJH7stmT9kQ':'')), f=unpack(h); mail=f||[]; speak(f?.[4]);
   $('why').textContent=h?'this link is incomplete. please copy all of it. / посилання неповне. скопіюйте його цілком.':'a letter opens only with its own link. / лист відкривається лише зі свого посилання.';
   if(!f)return '';
-  $('dear').textContent=f[2]||tx.dear; $('sign').textContent=f[3]||tx.sign; $('when').textContent=f[5]||tx.when;
+  $('dear').textContent=f[2]||tx.dear; $('sign').textContent=(f[3]||tx.sign).replace(/^.{1,16}$/,s=>s.replace(/ /g,'\u00a0')); $('when').textContent=f[5]||tx.when;
   const t=(f[1]||tx.msg).replace(/\s+$/,'').split('\n'); lines=t.length;
   $('says').replaceChildren(...t.map(x=>{const p=document.createElement('p');p.className='late';p.textContent=x;return p}));
   return f[0].replace(/\s+/g,' ').trim().slice(0,40);

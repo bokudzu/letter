@@ -22,7 +22,7 @@ input{border-bottom:1px solid #000;width:20ch;max-width:100%;font-size:16px}
 section{margin-top:2.6em}
 .in{padding-left:4ch}
 /* слова: лист, поруч Леонтович, поруч – про літери й [ AGAIN ]; усі колонки починаються на одній лінії */
-#go,.hd{color:var(--tail,var(--other))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
+#go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
 #go{display:block;margin:-12px 0 calc(.45em - 12px)}#piece a{text-decoration:none}#piece a:hover,#piece a:focus-visible{text-decoration:underline}
 @media(max-width:600px){#cap{grid-template-columns:1fr max-content;gap:0 1.2em}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}}
 /* імʼя: антиква, решта: моноширинний */
@@ -102,7 +102,7 @@ section{margin-top:2.6em}
 <h1 id="name"></h1>
 <div id="cap">
 <div id="let"><div id="says"></div><p class="late l2" id="sign">yours, Albert</p><p class="late l2" id="when">Berlin, December 2026</p></div>
-<div class="late l3" id="piece"><p class="hd" id="hd">[ MUSIC ]</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p></div>
+<div class="late l3" id="piece"><p class="hd" id="hd">music</p><p><a id="who" href="https://en.wikipedia.org/wiki/Mykola_Leontovych" target="_blank" rel="noopener">Mykola Leontovych</a></p><p><span id="q1">"</span><a id="what" href="https://en.wikipedia.org/wiki/Shchedryk_(song)" target="_blank" rel="noopener">Shchedryk</a><span id="q2">"</span></p><p id="prem">Kyiv, December 1916</p></div>
 <div id="tch"><button id="go" class="late l3"><span>[</span> AGAIN <span>]</span></button><p class="late l3" id="hint"></p></div>
 </div>
 <section id="score"><div id="roll" aria-hidden="true"><div id="rin"><div id="tape"></div><div id="marks"></div><div id="veil"></div><div id="line"></div></div></div></section>
@@ -716,11 +716,11 @@ function unpack(c){try{if(!/^[\w-]{6,}$/.test(c))return null;const u=[...atob(c.
   const r=[''];for(let i=0;i<o.length;i++){if(o[i]===255)r.push('');else if(o[i]===254){const l=o[++i];r[r.length-1]+=new TextDecoder().decode(new Uint8Array(o.slice(i+1,i+1+l)));i+=l}else r[r.length-1]+=AB[o[i]]??''}return r}catch{return null}}
 let mail=[],lines=1;
 const TX={
-  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'[ MUSIC ]',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'part of this music is your name, read as notes: {}. touch the letters to hear them',more:', and so on',
-    dear:'dear',sign:'yours, Albert',msg:'— happy new year!',AGAIN:'AGAIN',RESUME:'RESUME',title:'letter from Albert',col:['linen','night','viburnum'],w1:'https://en.wikipedia.org/wiki/Mykola_Leontovych',w2:'https://en.wikipedia.org/wiki/Shchedryk_(song)'},
-  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'[ МУЗИКА ]',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'частина цієї музики\u00a0– твоє ім’я, прочитане як ноти: {}. торкнися літер, щоб почути їх',more:' і так далі',
-    dear:'вітаю,',sign:'твій Альберт',msg:'– щасливого нового року!',AGAIN:'ЩЕ РАЗ',RESUME:'ДАЛІ',title:'лист від Альберта',col:['льон','ніч','калина'],w1:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Леонтович_Микола_Дмитрович'),w2:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Щедрик_(Леонтович)')}};
-TX.vy={...TX.uk,hi:'Вітаю,',ther:'Вам лист',choose:'оберіть свої кольори',hint:'частина цієї музики\u00a0– Ваше ім’я, прочитане як ноти: {}. торкніться літер, щоб почути їх',sign:'Ваш Альберт',title:'лист від Альберта'};
+  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'music',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'part of this music is your name, read as notes: {}. touch the letters to hear them. an algorithm writes this music anew each time. listen again: it will be a little different',more:', and so on',
+    dear:'dear',sign:'yours, Albert',msg:'— happy new year!',AGAIN:'LISTEN AGAIN',RESUME:'RESUME',title:'letter from Albert',col:['linen','night','viburnum'],w1:'https://en.wikipedia.org/wiki/Mykola_Leontovych',w2:'https://en.wikipedia.org/wiki/Shchedryk_(song)'},
+  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'музика',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'частина цієї музики\u00a0– твоє ім’я, прочитане як ноти: {}. торкнися літер, щоб почути їх. алгоритм щоразу складає цю музику наново. послухай ще раз: буде трішки інакше',more:' і так далі',
+    dear:'вітаю,',sign:'твій Альберт',msg:'– щасливого нового року!',AGAIN:'ПОСЛУХАТИ ЩЕ РАЗ',RESUME:'ДАЛІ',title:'лист від Альберта',col:['льон','ніч','калина'],w1:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Леонтович_Микола_Дмитрович'),w2:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Щедрик_(Леонтович)')}};
+TX.vy={...TX.uk,hi:'Вітаю,',ther:'Вам лист',choose:'оберіть свої кольори',hint:'частина цієї музики\u00a0– Ваше ім’я, прочитане як ноти: {}. торкніться літер, щоб почути їх. алгоритм щоразу складає цю музику наново. послухайте ще раз: буде трішки інакше',sign:'Ваш Альберт',title:'лист від Альберта'};
 let tx=TX.en;
 function speak(k){
   tx=k==='u'?TX.uk:k==='v'?TX.vy:TX.en;uk=tx!==TX.en;document.documentElement.lang=uk?'uk':'en';document.title=tx.title;

@@ -163,8 +163,8 @@ const UK={Д:[0],Р:[2],М:[4],Ф:[5],С:[7,11],Л:[9],А:[9,5],Б:[10,11],Г:[1
   UN=['до','','ре','','мі','фа','','соль','','ля','сі♭','сі'], UL={А:'a',Б:'b',Г:'h',Ґ:'g',Е:'e',Є:'e',Ц:'c',Н:'h',В:'b',Ь:'b',Т:'ti',У:'ut',Ю:'ut'};
 let uk=false;
 const name1=(l,pc)=>{if(l.uk)return UN[pc]+(UL[l.uk]&&!(l.uk==='А'&&pc===5)?'\n'+UL[l.uk]:'');const [u,v]=say(l,pc);return v||(u==='b♭'?'b':u)}; // сі♭ підписуємо просто b
-// Підказки немає, коли літера сама виглядає як назва ноти: B – b, G – g, А – a, Н – h
-const TWIN={А:'a',а:'a',В:'b',Е:'e',е:'e',Н:'h',С:'c',с:'c'}, tip=(l,pc)=>{const n=name1(l,pc),f=TWIN[l.ch]||l.ch.normalize('NFD')[0].toLowerCase();return n.toLowerCase().split('\n').includes(f)?'':n};
+// Англійською підказки немає, коли літера сама є назвою ноти: B – b, G – g. Українською пояснюємо кожну ноту: а – ля
+const TWIN={А:'a',а:'a',В:'b',Е:'e',е:'e',Н:'h',С:'c',с:'c'}, tip=(l,pc)=>{const n=name1(l,pc);if(uk)return n.length>1||!UN[pc]?n:UN[pc]+'\n'+n;const f=TWIN[l.ch]||l.ch.normalize('NFD')[0].toLowerCase();return n.toLowerCase().split('\n').includes(f)?'':n};
 const CY={А:'A',Б:'B',Ц:'C',Д:'D',Е:'E',Є:'E',Ф:'F',Ґ:'G',Г:'H',Р:'R',С:'S',Л:'L',М:'M',Т:'T',І:'I',Ї:'I',И:'I',Й:'I',О:'O',У:'U',Ю:'U',Я:'A','ß':'S'};
 const KEY=['C','C♯','D','E♭','E','F','F♯','G','G♯','A','B♭','B'];
 const base=c=>{const u=c.toUpperCase();return CY[u]||u.normalize('NFD')[0]};

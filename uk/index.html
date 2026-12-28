@@ -488,7 +488,7 @@ function fitAll(){ // приміряємо готовий лист і шукає
   let rk=1;find:for(const [n,t,rs] of [[1,false,[...big,.6,.5,.42]],[1,true,[.6,.5,.42,.34,.27]],[1,2,[.34,.27,.2]],[.88,2,[.2]],[.76,2,[.2]],...(H<480?[[.66,2,[.2]],[.56,2,[.2]],[.46,2,[.2]]]:[[1,true,[.27]]])])for(const r of rs){set(n,rk=r,t);if(fits())break find}
   const x=R.getBoundingClientRect().left;R.style.marginLeft=-x+'px';R.style.width=W+'px';B.offsetHeight;B.classList.remove('still');
   const b=R.getBoundingClientRect(),rh=parseFloat(B.style.getPropertyValue('--rh')),low=Math.min(b.bottom,H-12);LIFT=b.bottom-low;tag=parseFloat($('name').style.getPropertyValue('--n'))*(uk?2.8:1.5)+14;fitAll.h=H; // tag: місце для назв нот під імʼям
-  RK=[Math.max(rk,Math.min(big[0],(low-$('name').getBoundingClientRect().bottom-8)/rh),Math.min(W<600?2.4:1.9,(low-$('name').getBoundingClientRect().bottom-tag)/rh)),rk];VW=W;HALF=W/2/(chw*rk);roll2.e=null;
+  RK=[Math.max(rk,Math.min(big[0],(low-$('name').getBoundingClientRect().bottom-8)/rh),(W<600?.75:1)*Math.min(W<600?2.4:1.9,(low-$('name').getBoundingClientRect().bottom-tag)/rh)),rk];VW=W;HALF=W/2/(chw*rk);roll2.e=null;
   const full=rh*RK[0]+LIFT;R.style.height=full+'px';R.style.marginTop=rh*rk-full+'px';if(scrollY!==y)scrollTo(0,y);
 }
 function spread(){ // підписи під літерами розсуваються рівно настільки, щоб між ними був просвіт

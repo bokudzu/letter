@@ -23,7 +23,7 @@ section{margin-top:2.6em}
 .in{padding-left:4ch}
 /* слова: лист, поруч Леонтович, поруч – про літери й [ AGAIN ]; усі колонки починаються на одній лінії */
 #go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#hint2{display:none}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
-#go{display:block;margin:-12px 0 calc(.45em - 12px)}#piece a{text-decoration:none}#piece a:hover,#piece a:focus-visible{text-decoration:underline}
+#go{display:flex;align-items:center;gap:1ch;width:max-content;position:relative;border:1px solid;line-height:1.3;padding:.32em 1ch;margin:calc(-.17em - 1px) 0 .6em}#go span{display:none}#go::before{content:"";width:.6em;height:.72em;background:currentColor;clip-path:polygon(0 0,100% 50%,0 100%)}#go::after{content:"";position:absolute;inset:-9px}#go:hover{text-decoration:none}@media(hover:hover){#go:hover{background:var(--tail,var(--other));color:var(--cloth);border-color:var(--tail,var(--other))}}.nudge #go{animation:beat 2.4s ease-in-out infinite}@keyframes beat{50%{box-shadow:0 0 0 4px color-mix(in srgb,currentColor 28%,transparent)}}#piece a{text-decoration:none}#piece a:hover,#piece a:focus-visible{text-decoration:underline}
 @media(max-width:600px){#cap{grid-template-columns:minmax(min-content,1fr) auto;gap:0 1em}#go{white-space:nowrap;text-align:left}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}#hint span{display:none}#hint2{display:block;width:0;min-width:100%;margin-top:.9em}}
 /* імʼя: антиква, решта: моноширинний */
 #name{margin:.5em 0 1em}
@@ -61,12 +61,11 @@ body.end #name .c.on.gold{color:var(--gold)!important;transition-duration:.09s}
 .tiny #dear,.tiny #cap{font-size:12px;line-height:1.35}.tiny .w{padding-bottom:calc(var(--n)*1.8)}.tiny .c i{font-size:calc(var(--n)*.86)!important}.tiny #score{padding:10px 0 8px}
 @media(max-width:600px){.tight #when{margin-top:.9em}.tight #tch,.tight #piece{margin-top:1.1em}}
 .c.hop:not(.hot):not(:hover){animation:hint .95s ease-in-out}@keyframes hint{0%,100%{transform:none;opacity:1;-webkit-text-stroke-width:0}22%{transform:translateY(-.13em) scale(1.12);opacity:1;-webkit-text-stroke-width:.02em}52%{transform:none;opacity:.38;-webkit-text-stroke-width:0}}@keyframes hintq{0%,100%{opacity:1}45%{opacity:.38}}
-/* [ AGAIN ]: дужки дихають, коли літери вже спробувано */
-#go span{display:inline-block}.nudge #go span{animation:br 2.4s ease-in-out infinite}.nudge #go span:first-child{--d:-.45em}.nudge #go span:last-child{--d:.45em}@keyframes br{0%,100%{transform:none}50%{transform:translateX(var(--d))}}
+/* [ AGAIN ]: рамка з трикутником; пульсує, коли літери вже спробувано */
 .c b,.c u{font:inherit;text-decoration:none}.c b{display:block;position:relative}#name{position:relative}#ink{position:absolute;pointer-events:none;max-width:none}
 .raw .c i,.raw:not(.soft) .late.on,.raw:not(.soft) .comma,.raw #line,.raw #marks .x{transition:none!important}.raw .c i{transform:translate(-50%,0)}
 .a2 .c u{visibility:hidden}.a2 .c svg{position:absolute;left:50%;top:50%;width:1.5em;height:1.5em;margin:-.75em 0 0 -.75em;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.75}
-.a1.end .c.on{color:var(--other)!important;transform:none!important;-webkit-text-stroke-width:0!important;transition:none!important}.raw.nudge #go span{animation-timing-function:step-end}
+.a1.end .c.on{color:var(--other)!important;transform:none!important;-webkit-text-stroke-width:0!important;transition:none!important}.raw.nudge #go{animation-timing-function:step-end}
 .raw #gate,.raw #veil,body.raw,:root:has(body.raw){transition:none!important}
 .a12 .c.key b{background:var(--other);color:var(--cloth);clip-path:inset(.17em 0 0)}
 .a6 .c.shut::before{content:"";position:absolute;left:.05em;right:.05em;top:.2em;height:.72em;background:var(--one)}

@@ -32,7 +32,7 @@ section{margin-top:2.6em}
 .c.no{opacity:0}.comma{width:0;overflow:visible;margin-left:-.04em;font:400 calc(var(--s)*var(--nk,1))/1.12 Name,Georgia,serif;color:var(--other);opacity:0;user-select:none;-webkit-user-select:none}.mail .comma{opacity:1;transition:opacity .5s}
 :root[lang=uk] .w{padding-bottom:calc(var(--n)*3.5 + var(--s)*var(--nk,1)*.1)}:root[lang=uk] .tiny .w{padding-bottom:calc(var(--n)*3)}:root[lang=uk] #name .w:last-child{padding-bottom:calc(var(--n)*2.3 + var(--s)*var(--nk,1)*.1)}
 .c i{position:absolute;left:50%;top:calc(100% + var(--s)*var(--nk,1)*.08);white-space:pre;text-align:center;font:var(--n)/1.35 Menlo,Consolas,"DejaVu Sans Mono",monospace;opacity:0;transform:translate(-50%,-.9em);transition:opacity .35s,transform .35s}
-.c.tag i{opacity:.7;transform:translate(-50%,0);transition:opacity .12s,transform .3s cubic-bezier(.2,.9,.3,1)}
+.c.tag i{opacity:.5;transform:translate(-50%,0);transition:opacity .12s,transform .3s cubic-bezier(.2,.9,.3,1)}
 .end .c.on{cursor:pointer;transition:color .7s,transform .5s cubic-bezier(.2,.9,.3,1),-webkit-text-stroke-width .5s;-webkit-text-stroke:0 currentColor}.end .c.on.hot,.end .c.on:active{color:var(--hot,var(--other));transform:scale(1.1);-webkit-text-stroke-width:.018em;transition-duration:.09s}
 @media(hover:hover){.end .c.on:hover{color:var(--hot,var(--other));transform:scale(1.1);-webkit-text-stroke-width:.018em}}
 /* партитура */
@@ -515,7 +515,7 @@ function clue(){ // два приклади з самого імені: та н�
   return [a,b].filter(Boolean).sort((x,y)=>x.i-y.i).map(x=>x.k+'\u00a0–\u2060\u00a0'+x.v.replace(' ','\u00a0')).join(', ')+(c.length>2?tx.more:'');
 }
 function settle(){
-  $('hint').textContent=tx.hint.replace('{}',clue());
+  $('hint').textContent=tx.hint.replace('{}',clue())+(matchMedia('(hover:hover) and (pointer:fine)').matches?tx.score:''); // гортати можна лише на комп’ютері
   pl.seq=null;stay={}; const g=pl.notes.filter(n=>n.kind==='gliss'), z=crown(), a=g.length?sec(g[0].s):z-.6;
   g.forEach(n=>n.ls.forEach(l=>stay[l]??=sec(n.s))); const rest=L.filter(l=>l.ch!==' '&&stay[l.i]===undefined).map(l=>l.i); rest.forEach((l,i)=>stay[l]=a+(z-a)*(i+1)/rest.length);
 }
@@ -747,9 +747,9 @@ function unpack(c){try{if(!/^[\w-]{6,}$/.test(c))return null;const u=[...atob(c.
   const r=[''];for(let i=0;i<o.length;i++){if(o[i]===255)r.push('');else if(o[i]===254){const l=o[++i];r[r.length-1]+=new TextDecoder().decode(new Uint8Array(o.slice(i+1,i+1+l)));i+=l}else r[r.length-1]+=AB[o[i]]??''}return r}catch{return null}}
 let mail=[],lines=1;
 const TX={
-  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'music',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'part of this music is your name, read as notes: {}. touch the letters to hear them. an algorithm writes this music anew each time. listen again: it will be a little different',more:', and so on',
+  en:{hi:'Hello,',ther:'There’s a letter for you',from:'from Albert',choose:'choose your colours',hd:'music',who:'Mykola Leontovych',q1:'"',what:'Shchedryk',q2:'"',prem:'Kyiv, December 1916',when:'Berlin, December 2026',hint:'part of this music is your name, read as notes: {}. touch the letters to hear them. an algorithm writes this music anew each time. listen again: it will be a little different',score:'. you can play and scroll the score below, too',more:', and so on',
     dear:'dear',sign:'yours, Albert',msg:'— happy new year!',AGAIN:'LISTEN AGAIN',RESUME:'RESUME',title:'letter from Albert',col:['linen','night','viburnum'],w1:'https://en.wikipedia.org/wiki/Mykola_Leontovych',w2:'https://en.wikipedia.org/wiki/Shchedryk_(song)'},
-  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'музика',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'частина цієї музики\u00a0– твоє ім’я, прочитане як ноти: {}. торкнися літер, щоб почути їх. алгоритм щоразу складає цю музику наново. послухай ще раз: буде трішки інакше',more:' і так далі',
+  uk:{hi:'Привіт,',ther:'Тобі лист',from:'від Альберта',choose:'обери свої кольори',hd:'музика',who:'Микола Леонтович',q1:'«',what:'Щедрик',q2:'»',prem:'Київ, грудень 1916',when:'Берлін, грудень 2026',hint:'частина цієї музики\u00a0– твоє ім’я, прочитане як ноти: {}. торкнися літер, щоб почути їх. алгоритм щоразу складає цю музику наново. послухай ще раз: буде трішки інакше',score:'. партитуру внизу теж можна грати й гортати',more:' і так далі',
     dear:'вітаю,',sign:'твій Альберт',msg:'– щасливого нового року!',AGAIN:'ПОСЛУХАТИ ЩЕ РАЗ',RESUME:'ДАЛІ',title:'лист від Альберта',col:['льон','ніч','калина'],w1:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Леонтович_Микола_Дмитрович'),w2:'https://uk.wikipedia.org/wiki/'+encodeURIComponent('Щедрик_(Леонтович)')}};
 TX.vy={...TX.uk,hi:'Вітаю,',ther:'Вам лист',choose:'оберіть свої кольори',hint:'частина цієї музики\u00a0– Ваше ім’я, прочитане як ноти: {}. торкніться літер, щоб почути їх. алгоритм щоразу складає цю музику наново. послухайте ще раз: буде трішки інакше',sign:'Ваш Альберт',title:'лист від Альберта'};
 let tx=TX.en;

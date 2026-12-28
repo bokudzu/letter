@@ -401,7 +401,7 @@ function events(pl){
   pl.hits.forEach(h=>{h.q=Math.max(0,h.q+(rnd()+rnd()-1)*.055/BEAT*Math.max(0,1-h.q/96))});
   pl.hits.forEach(h=>out.push({q:h.q,d:Math.min(h.d,1.5),len:h.d,p:h.p,v:.95-.4*h.q/(FROM*3),name:1,ding:1,hit:h.w,ls:h.ls}));
   // кульмінація (такти 60–63): мелодія хору трохи гучніша, соло трохи тихіше
-  out.forEach(e=>{if(e.q>=180-.01&&e.q<192-.01){if(e.name)e.g=dB(-3);else if(e.vi===0)e.g=dB(3)}});
+  out.forEach(e=>{if(e.q>=180-.01&&e.q<192-.01){if(e.name)e.g=dB(-5);else if(e.vi===0)e.g=dB(3)}});
   return out.sort((a,b)=>a.q-b.q);
 }
 

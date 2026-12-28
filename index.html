@@ -658,12 +658,15 @@ function loop(){const me=token;(function step(){if(me!==token)return;
   draw();if(state==='play')requestAnimationFrame(step)})()}
 function feed(){const lim=ac.currentTime-t0+(FX.open?.6:2.2);while(next<ev.length&&sec(ev[next].q)<lim)sound(ac,st,ev[next++],t0)}
 
+/* поки звучить цілковита цифрова тиша, навушники й звукові карти «засинають» і плавно відкриваються саме на першій ноті. Нечутний сигнал (35 Гц, −54 дБ, і тінь шуму) тримає їх відкритими */
+const fresh=()=>{const c=new (window.AudioContext||webkitAudioContext)(),o=c.createOscillator(),g=c.createGain(),b=c.createBuffer(1,c.sampleRate,c.sampleRate),d=b.getChannelData(0),s=c.createBufferSource();for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*.0001;
+  o.frequency.value=35;g.gain.value=.002;o.connect(g).connect(c.destination);o.start();s.buffer=b;s.loop=true;s.connect(c.destination);s.start();return c};
 const wake=ms=>Promise.race([ac.resume().catch(()=>{}),new Promise(r=>setTimeout(r,ms))]);
 /* музика починається, щойно обрано кольори */
 function begin(){
   $('gate').hidden=true;$('sw').hidden=!EDIT;$('m').hidden=false;build();clearInterval(timer);token++;poke={};
   if(ac.state!=='running'){state='done';draw();return} // звуку немає зовсім: показуємо готовий лист
-  st=studio(ac);t0=ac.currentTime+.7;next=0;state='play';awake();feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
+  st=studio(ac);t0=ac.currentTime+1.1;next=0;state='play';awake();feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
 }
 /* кольори: вибір на вході відкриває лист; маленький перемикач унизу змінює їх будь-коли */
 const COL=['linen','night','viburnum'];
@@ -691,7 +694,7 @@ $('go').onclick=async e=>{e.stopPropagation();
   if(state==='pause')return toggle(); if(state!=='done'&&!(state==='play'&&ready))return;
   state='wait';token++;clearInterval(timer);
   pl=roll(pl);ev=events(pl);settle();build();
-  ac.close();ac=new (window.AudioContext||webkitAudioContext)();await wake(900);scrollTo(0,0);begin();
+  ac.close();ac=fresh();await wake(900);scrollTo(0,0);begin();
 };
 $('m').addEventListener('click',e=>{if(!e.target.closest('a'))toggle()});
 addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest?.('#tune,#mark,#sw')&&(state==='play'||state==='pause')){e.preventDefault();toggle()}});
@@ -755,7 +758,7 @@ async function start(){
   await document.fonts.load('800 40px Name','AБ').catch(()=>{});if(me!==token)return;const nm=read();L=nm?cipher(nm):[];pl=L.length?plan(L):null;
   $('f').hidden=!!pl;$('m').hidden=true;$('gate').hidden=$('sw').hidden=true;$('gate').classList.remove('go');state='';if(!pl)return;
   ev=events(pl);settle();build();poke={};
-  state='gate';ac=new (window.AudioContext||webkitAudioContext)();loaded=voices(ac);document.querySelectorAll('#pick b').forEach(b=>b.textContent=L.find(l=>l.on)?.ch??L[0].ch);$('whom').textContent=nm;$('gate').hidden=false;if(!window.sample)seen(nm);
+  state='gate';ac=fresh();loaded=voices(ac);document.querySelectorAll('#pick b').forEach(b=>b.textContent=L.find(l=>l.on)?.ch??L[0].ch);$('whom').textContent=nm;$('gate').hidden=false;if(!window.sample)seen(nm);
 }
 setAnim(1);
 addEventListener('hashchange',start);let seenW=innerWidth;addEventListener('resize',()=>{const same=innerWidth===seenW;seenW=innerWidth;if(same&&matchMedia('(pointer:coarse)').matches)return;if(pl){build();if(state&&state!=='gate'&&state!=='open')draw()}});

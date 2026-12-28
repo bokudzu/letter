@@ -43,6 +43,11 @@ section{margin-top:2.6em}
 #marks .x.shut{opacity:0}
 /* готовий лист: хрестики можна грати мишкою або пальцем; нота, що звучить, підсвічена */
 .end #roll{pointer-events:auto;touch-action:pan-y;clip-path:inset(calc(100% - var(--rh)*var(--rk,1) - 6px) 0 0)}.desk .end #roll{cursor:grab;overscroll-behavior:contain;user-select:none;-webkit-user-select:none}.desk .end #roll.held{cursor:grabbing}
+/* пояснення алгоритму: окремий аркуш поверх листа */
+.how{display:inline;padding:6px 0;margin:-6px 0;text-align:left;text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+#how{position:fixed;inset:0;box-sizing:border-box;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0 28px 64px;overflow:auto;overscroll-behavior:contain;background:var(--cloth);color:var(--one)}#how::backdrop{background:none}
+#howtext{max-width:68ch;margin:0 auto}#how h2{margin:0 0 .9em;font:400 clamp(28px,4vw,46px)/1.16 Name,Georgia,serif;color:var(--other);text-wrap:balance}#how h3{margin:2.1em 0 .5em;font:inherit;color:var(--tail,var(--other))}#how p+p,#how ul+p{margin-top:.8em}#how ul{list-style:none;margin:.8em 0;padding:0}#how li{padding-left:2.2ch;margin:.25em 0;background:var(--xs) 0 .5em/.62em .62em no-repeat}
+#howbar{position:sticky;top:0;z-index:1;margin:0 -28px;padding:28px 28px 12px;text-align:right;background:var(--cloth)}#howx{position:relative;display:inline-block;margin:0;padding:.32em 1ch;line-height:1.3;border:1px solid;color:var(--tail,var(--other))}#howx::after{content:"";position:absolute;inset:-9px}@media(max-width:600px){#how{padding:0 18px 56px}#howbar{margin:0 -18px;padding:16px 18px 10px}}
 /* золота нитка: нота, що звучить у готовому листі, і її літера міняють колір на золотий і плавно вертаються до свого */
 :root,[data-c=linen]{--gold:#c97a00;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23c97a00' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=night]{--gold:#ffc23d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc23d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}[data-c=viburnum]{--gold:#ffc83d;--xg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.3 1.3L8.7 8.7M8.7 1.3L1.3 8.7' stroke='%23ffc83d' stroke-width='2.4' stroke-linecap='square'/%3E%3C/svg%3E")}
 #marks .x.gold{opacity:1}.x.gold::after{content:"";position:absolute;inset:0;background:inherit;background-image:var(--xg);opacity:0;animation:gild var(--t) ease-in}@keyframes gild{0%,50%{opacity:1}100%{opacity:0}}
@@ -101,6 +106,8 @@ body.end #name .c.on.gold{color:var(--gold)!important;transition-duration:.09s}
 <div id="sw" role="group" aria-label="colours" hidden></div>
 
 <div id="f" hidden><p id="why"></p></div>
+
+<dialog id="how"><div id="howbar"><button id="howx"></button></div><article id="howtext"></article></dialog>
 
 <main id="m" hidden>
 <p class="late l1" id="dear">dear</p>
@@ -522,9 +529,57 @@ function clue(){ // два приклади з самого імені: та н�
   const o=[...c].sort((a,b)=>b.s-a.s),a=o[0],b=o.find(x=>x!==a&&x.v!==a.v)||o[1];
   return [a,b].filter(Boolean).sort((x,y)=>x.i-y.i).map(x=>x.k+'\u00a0–\u2060\u00a0'+x.v.replace(' ','\u00a0')).join(', ')+(c.length>2?tx.more:'');
 }
+/* «як це працює»: заголовок; далі рядки: # розділ, - пункт, решта – абзаци; *курсив* */
+const HOW={en:`How the algorithm turns a name into music
+# 1. The cipher
+The algorithm reads the name letter by letter and matches each letter with one or more notes. Two historical systems are combined in the cipher: solmisation syllables (do, re, mi…) and letter names (C, D, E…). The algorithm reads R as *re*, the note D, and G simply as G. For U, the oldest reading was chosen: *ut*, the medieval name for *do*, the note C. Several readings are provided for some letters, and the algorithm chooses between them: it reads O as *do* or *sol*, B as B-flat or B natural, and S as *es* (the German name for E-flat), *si* or *sol*. It skips the letters for which it finds no note.
+# 2. Choosing the key
+The algorithm goes through all twelve minor keys in which the piece can sound. In each key it discards the readings that fall outside the natural minor scale and evaluates the rest. It checks:
+- whether at least one note of the name belongs to the four-note motif of *Shchedryk*;
+- how many letters of the name it can voice;
+- whether it can use both readings of repeated letters;
+- how many different pitches it has at its disposal;
+- on which scale degree it can end the melody;
+- how well it can fit the notes of the name into Leontovych’s harmony.
+It then transposes the whole score into the key it has rated highest. When the listener plays the music again, the algorithm takes another of the closest candidates.
+# 3. The name inside the score
+At first, the algorithm keeps only those notes of *Shchedryk* that coincide with the notes of the name, and plays them exactly where Leontovych placed them. It gradually shortens the pauses between them and lets in more and more notes of the choir, until it has assembled the full texture.
+# 4. An independent melody
+In the second half, the algorithm composes its own melody from the letters of the name. Each time, it looks for the letter it has used least so far, and it never repeats the same pitch twice in a row. It begins with long notes and overlays them with a canon in augmentation, at half speed. It then accelerates, takes up the rhythm of *Shchedryk* at the climax, and afterwards lengthens the notes and adds echoes to them.
+# 5. The ending
+The algorithm gathers the notes of the name into a glissando, leads it up or down, and slows it towards the final note. For this note it looks first for the fifth degree of the scale, then the third, then the first.
+# 6. Variation
+The rules are set in advance, while some decisions are left to chance. Within these rules, the algorithm chooses anew each time the order of the letters, the durations, the moments of entry and the direction of the glissando. The listener therefore never hears the same version twice.`,
+uk:`Як алгоритм перетворює ім’я на музику
+# 1. Шифр
+Алгоритм читає ім’я літера за літерою і добирає до кожної одну або кілька нот. У шифрі поєднано дві історичні системи: складову (до, ре, мі…) і літерну (c, d, e…). «Р» алгоритм читає як *ре*, «ц» як *c*, тобто до. Для м’якого знака обрано графічне прочитання: він нагадує *b*, сі-бемоль. Для деяких літер передбачено кілька прочитань, і вибір між ними робить алгоритм: «с» він читає як *соль* або *сі*, «о» – як *до* або *соль*. Літери, для яких він не знаходить ноти, він пропускає.
+# 2. Вибір тональності
+Алгоритм перебирає усі дванадцять мінорних тональностей, в яких може звучати твір. У кожній він відкидає прочитання літер, які не належать до натурального звукоряду, а решту оцінює. Він перевіряє:
+- чи потрапляє хоча б одна нота імені до чотиризвучної поспівки «Щедрика»;
+- скільки літер імені він зможе озвучити;
+- чи зможе він прочитати повторювані літери обома способами;
+- скільки різних висот він матиме в розпорядженні;
+- на якому ступені ладу він зможе завершити мелодію;
+- наскільки добре він узгодить ноти імені з гармонією Леонтовича.
+Потім він транспонує всю партитуру в тональність, яку оцінив найвище. Коли слухач вмикає музику ще раз, алгоритм бере іншу з найближчих до неї.
+# 3. Ім’я всередині партитури
+Спочатку алгоритм залишає від «Щедрика» тільки ті ноти, які збігаються з нотами імені, і грає їх саме там, де їх поставив Леонтович. Він поступово скорочує паузи між ними й дедалі частіше впускає ноти хору, доки не збере повну фактуру.
+# 4. Самостійна мелодія
+У другій половині алгоритм складає з літер імені власну мелодію. Щоразу він шукає літеру, яку досі використовував найменше, і не повторює ту саму висоту двічі поспіль. Він починає з довгих нот і накладає на них канон у подвійному збільшенні. Далі прискорює рух, на кульмінації переймає ритм «Щедрика», а після неї збільшує тривалість нот і додає до них відлуння.
+# 5. Завершення
+Алгоритм збирає ноти імені в глісандо, веде його вгору або вниз і сповільнює до останнього звуку. Для цього звуку він шукає насамперед п’ятий ступінь ладу, потім третій, потім перший.
+# 6. Варіативність
+Правила задано заздалегідь, а частину рішень залишено випадковості. У межах цих правил алгоритм щоразу наново обирає порядок літер, тривалості, моменти вступу й напрям глісандо. Тому слухач ніколи не чує двічі ту саму версію.`};
+function explain(){
+  const D=$('how'),A=$('howtext'),el=(t,s)=>{const e=document.createElement(t);s.split('*').forEach((x,i)=>{if(i%2){const m=document.createElement('em');m.textContent=x;e.append(m)}else e.append(x)});return e};
+  A.textContent='';let ul=null;HOW[uk?'uk':'en'].split('\n').forEach((s,i)=>{if(s.startsWith('- ')){if(!ul)A.append(ul=document.createElement('ul'));ul.append(el('li',s.slice(2)));return}ul=null;A.append(!i?el('h2',s):s.startsWith('# ')?el('h3',s.slice(2)):el('p',s))});
+  $('howx').textContent=uk?'закрити':'close';D.setAttribute('aria-label',A.firstChild.textContent);D.showModal();D.scrollTop=0;
+}
+$('howx').onclick=()=>$('how').close();
+const howLink=()=>{const b=document.createElement('button');b.className='how';b.textContent=uk?'як це працює':'how it works';b.onclick=e=>{e.stopPropagation();explain()};return b};
 function settle(){
   const [h1,h2]=(tx.hint.replace('{}',clue())+(matchMedia('(hover:hover) and (pointer:fine)').matches?tx.score:tx.score2)).split('|'),more=document.createElement('span'); // на телефоні друга частина опису стоїть під Леонтовичем
-  more.textContent=h2;$('hint').replaceChildren(h1,more);$('hint2').textContent=h2.trim();
+  more.append(h2+'. ',howLink());$('hint').replaceChildren(h1,more);$('hint2').replaceChildren(h2.trim()+'. ',howLink());
   pl.seq=null;stay={}; const g=pl.notes.filter(n=>n.kind==='gliss'), z=crown(), a=g.length?sec(g[0].s):z-.6;
   g.forEach(n=>n.ls.forEach(l=>stay[l]??=sec(n.s))); const rest=L.filter(l=>l.ch!==' '&&stay[l.i]===undefined).map(l=>l.i); rest.forEach((l,i)=>stay[l]=a+(z-a)*(i+1)/rest.length);
 }
@@ -738,7 +793,7 @@ addEventListener('pointermove',touch);addEventListener('pointerdown',touch);addE
 /* піанорол у готовому листі: нота звучить один раз, коли вказівник заходить на її хрестики, зі своєю довжиною */
 let key=null;
 function strum(e){
-  if(drag?.on||two||hush||performance.now()-slid<120)return; // поки ролик їде, він мовчить
+  if($('how').open||drag?.on||two||hush||performance.now()-slid<120)return; // поки ролик їде, він мовчить
   const R=$('roll').getBoundingClientRect(),x=e.clientX,y=e.clientY;let k=null;
   if(ac&&st&&document.body.classList.contains('end')&&x>=R.left&&x<=R.right&&y>=R.top-6&&y<=R.bottom+6){
     const o=$('marks').getBoundingClientRect(),u=chw*RK[1],X=(x-o.left)/u,Y=(y-o.top)/u,far=(e.pointerType==='mouse'?3:9)/u;let best=far; // дрібний хрестик ловимо з невеликим запасом

@@ -34,6 +34,7 @@ section{margin-top:2.6em}
 :root[lang=uk] .w{padding-bottom:calc(var(--n)*3.5 + var(--s)*var(--nk,1)*.1)}:root[lang=uk] .tiny .w{padding-bottom:calc(var(--n)*3)}:root[lang=uk] #name .w:last-child{padding-bottom:calc(var(--n)*2.3 + var(--s)*var(--nk,1)*.1)}
 .c i{position:absolute;left:50%;top:calc(100% + var(--s)*var(--nk,1)*.08);white-space:pre;text-align:center;font:var(--n)/1.35 Menlo,Consolas,"DejaVu Sans Mono",monospace;opacity:0;transform:translate(-50%,-.9em);transition:opacity .35s,transform .35s}
 .c.tag i{opacity:.5;transform:translate(-50%,0);transition:opacity .12s,transform .3s cubic-bezier(.2,.9,.3,1)}
+.end .c.say i{opacity:.8;transform:translate(-50%,0);z-index:3;-webkit-text-stroke:0;transition:opacity .12s,transform .3s cubic-bezier(.2,.9,.3,1)}.end .w:not(.up) .c.say i{top:calc(100% - var(--s)*var(--nk,1)*.14)}.end .w:not(.up) .c.low i{left:calc(64% + .5ch);margin-left:0!important;transform:none}.end .w:not(.up) .c.low.wide i{left:calc(100% + .3ch)}
 .end .c.on{cursor:pointer;transition:color .7s,transform .5s cubic-bezier(.2,.9,.3,1),-webkit-text-stroke-width .5s;-webkit-text-stroke:0 currentColor}.end .c.on.hot,.end .c.on:active{color:var(--gold);transform:scale(1.1);-webkit-text-stroke-width:.018em;transition-duration:.09s}
 @media(hover:hover){.end .c.on:hover{color:var(--gold);transform:scale(1.1);-webkit-text-stroke-width:.018em}}
 /* партитура */
@@ -780,6 +781,8 @@ addEventListener('keydown',e=>{if(e.code==='Space'&&!e.target.closest?.('#tune,#
 /* наприкінці літери можна торкати або водити по них мишею */
 let over=-1;
 const gild=(n,d)=>lamp.get(n)?.x.forEach(x=>{x.classList.remove('gold');x.style.setProperty('--t',(d+.6).toFixed(2)+'s');void x.offsetWidth;x.classList.add('gold');clearTimeout(x.off);x.off=setTimeout(()=>x.classList.remove('gold'),d*1000+650)}); // нота на партитурі
+/* підпис під літерою в готовому листі: лишається, поки миша стоїть на літері, після дотику – ще дві секунди */
+const caption=(l,p,d)=>{const c=cells[l],n=tip(L[l],p%12),off=()=>{c.hush=setTimeout(()=>c.matches('.desk .c:hover')?off():c.classList.remove('say'),d*1000)};clearTimeout(c.hush);c.classList.toggle('say',!!n);if(!n)return;const i=c.lastChild;c.classList.toggle('low',/[gjpqyруф]/.test(L[l].ch));c.classList.toggle('wide',/[gqф]/.test(L[l].ch));c.pc=undefined;i.textContent=n.replace('\n','/');i.style.translate='';const x=innerWidth-6-i.getBoundingClientRect().right;if(x<0)i.style.translate=x+'px 0';off()};
 const shine=(l,d)=>{const c=cells[l];c.classList.add('gold');clearTimeout(c.off);c.off=setTimeout(()=>c.classList.remove('gold'),d*700);poke[l]=performance.now();if(!glow.on){glow.on=true;glow()}}; // літера імені
 function glow(){draw();if(state==='done'&&[...Object.values(poke),...Object.values(wink)].some(t=>performance.now()-t<2600))requestAnimationFrame(glow);else glow.on=false}
 function touch(e){
@@ -788,7 +791,7 @@ function touch(e){
   // звучить і золотіє остання нота цієї літери, яку видно; якщо не видно жодної, партитура сама під’їжджає до останньої
   const all=ev.filter(n=>n.name&&!n.dbl&&n.ls.includes(l)&&lamp.has(n)),W=$('roll').clientWidth/2/(chw*RK[1]),seen=all.filter(n=>{const m=lamp.get(n);return m.a+m.n>roll2.k-W+1&&m.a<roll2.k+W-1}),n=(seen.length?seen:all).pop();
   if(!seen.length)glide(lamp.get(n).a);
-  ac.resume();sound(ac,st,{name:1,ding:1,q:0,d:2,p:n.p,v:1},ac.currentTime+.01);gild(n,1);shine(l,1);
+  ac.resume();sound(ac,st,{name:1,ding:1,q:0,d:2,p:n.p,v:1},ac.currentTime+.01);gild(n,1);shine(l,1);caption(l,n.p,matchMedia('(hover:hover)').matches?.5:2);
 }
 addEventListener('pointermove',touch);addEventListener('pointerdown',touch);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')over=-1});
 /* піанорол у готовому листі: нота звучить один раз, коли вказівник заходить на її хрестики, зі своєю довжиною */
@@ -803,7 +806,7 @@ function strum(e){
   const id=k?k.e:null;if(id===key&&!(k&&e.type==='pointerdown'))return;key=id;if(!k)return;
   const n=k.e,d=Math.max(.35,Math.min(4,sec(n.q+k.d)-sec(n.q)));
   ac.resume();sound(ac,st,{name:n.name,ding:1,q:0,d:d/BEAT,p:n.p,v:Math.max(.6,n.v)},ac.currentTime+.01);
-  gild(n,d);if(n.name)n.ls.forEach(l=>shine(l,d));
+  gild(n,d);if(n.name)n.ls.forEach(l=>{shine(l,d);caption(l,n.p,d)});
 }
 /* готовий ролик прокручується назад до початку і вперед: на комп’ютері коліщатком, тачпадом або перетягуванням, на телефоні двома пальцями */
 let drag=null,slid=-1e9,two=null,hush=false,sail=0;

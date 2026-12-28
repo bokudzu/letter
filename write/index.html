@@ -23,7 +23,8 @@ button,a.b{display:inline-block;font:inherit;color:inherit;background:none;borde
 <section><label for="s">підпис</label><input id="s" maxlength="60" autocomplete="off" placeholder="yours, Albert"></section>
 <section><label for="t">місце й дата</label><input id="t" maxlength="40" autocomplete="off"><p id="not" class="dim" hidden>порожньо: дати в листі не буде</p><div id="tq" class="pick"></div></section>
 <section id="res" hidden><p>[ ЯК ЦЕ СТОЯТИМЕ ]</p><br><div id="see"></div>
-<br><p>[ ПОСИЛАННЯ ]</p><p id="link"></p><button id="cp">[ СКОПІЮВАТИ ]</button><a class="b" id="go" target="_blank" rel="noopener">[ ВІДКРИТИ НА САЙТІ ]</a></section>
+<br><p>[ ПОСИЛАННЯ ]</p><p id="link"></p><button id="cp">[ СКОПІЮВАТИ ]</button><a class="b" id="go" target="_blank" rel="noopener">[ ВІДКРИТИ НА САЙТІ ]</a>
+<br><br><p>[ НАДІСЛАТИ ]</p><a class="b" id="mail">[ У ПОШТОВІЙ ПРОГРАМІ ]</a><a class="b" id="gm" target="_blank" rel="noopener">[ У GMAIL ]</a><p class="dim">адресу впишеш у самому листі</p></section>
 </main><script>
 {
 const SITE='https://letter.saprykin.eu/';
@@ -40,8 +41,13 @@ const T={'':{n:'Boris Loginov',m:'— happy new year!',d:'dear',s:'yours, Albert
   u:{n:'Олено',m:'– щасливого нового року!',d:'вітаю,',s:'твій Альберт',g:n=>`Привіт, ${n}! Тобі лист від Альберта`,q:['дорога','дорогий','люба','любий']},
   v:{n:'Олено Петрівно',m:'– щасливого нового року!',d:'вітаю,',s:'Ваш Альберт',g:n=>`Вітаю, ${n}! Вам лист від Альберта`,q:['дорога','дорогий','шановна','шановний']}},NAMES={'':'English',u:'українська, на «ти»',v:'українська, на «Ви»'};
 const MO=['January','February','March','April','May','June','July','August','September','October','November','December'],MU=['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня'],TD=new Date();
-const WHEN=v=>[...(v?['Берлін, грудень 2026','грудень 2026']:['Berlin, December 2026','December 2026']),TD.getDate()+' '+(v?MU:MO)[TD.getMonth()]+' '+TD.getFullYear()];
+const WHEN=v=>{const c=v?'Берлін, ':'Berlin, ',mo=v?'грудень 2026':'December 2026',day=TD.getDate()+' '+(v?MU:MO)[TD.getMonth()]+' '+TD.getFullYear();return [c+mo,c+day,day,mo]}; // перша – типова
+/* супровідний лист для пошти */
+const MAIL={'':['Merry Christmas and a Happy New Year!',n=>`Dear ${n.split(' ')[0]},`,'Together with Mykola Leontovych, I\'ve prepared a little musical thingy for you. Here it is:','(best with the sound on)'],
+  u:['З Різдвом і Новим роком!',n=>`Привіт, ${n}!`,'Ми з Миколою Леонтовичем підготували для тебе маленьку музичну штуку. Ось вона:','(краще зі звуком)'],
+  v:['З Різдвом і Новим роком!',n=>`Вітаю, ${n}!`,'Ми з Миколою Леонтовичем підготували для Вас маленьку музичну річ. Ось вона:','(краще зі звуком)']};
 let lang='';
+const seal=f=>{let c;do c=pack(f);while(/[-_]$/.test(c));return c}; // поштові програми гублять «-» і «_» у кінці посилання
 function tongue(v,first){const was=T[lang].d,old=lang;lang=v;const t=T[v];if($('d').value.trim()===was)$('d').value=t.d;if(first||WHEN(old).includes($('t').value.trim()))$('t').value=WHEN(v)[first?0:WHEN(old).indexOf($('t').value.trim())];$('tq').innerHTML=WHEN(v).map(x=>`<button>${x}</button>`).join('');document.querySelectorAll('#lang button').forEach(b=>{const on=b.dataset.v===v;b.setAttribute('aria-pressed',on);b.textContent=(on?'[x] ':'[ ] ')+NAMES[b.dataset.v]});
   for(const k of ['n','m','s'])$(k).placeholder=t[k];$('voc').hidden=!v;
   $('quick').innerHTML=[t.d,...(t.q||[])].map(x=>`<button>${x}</button>`).join('');make()}
@@ -53,7 +59,8 @@ function make(){
   const k=[...(lang?n.toLowerCase():n.toLowerCase().normalize('NFD'))].filter(c=>(lang?NUK:NOTES).includes(c));$('w').textContent=k.length<2?'у цьому імені майже немає літер, що стають нотами':'';
   const P=t=>{const p=document.createElement('p');p.textContent=t;return p},b=document.createElement('b');b.textContent=n+(lang?',':'');
   const t=T[lang];$('see').replaceChildren(P(t.g(n)),P(''),...(d?[P(d)]:[]),b,...(m||t.m).split('\n').map(P),P(''),P(s||t.s),...(w?[P(w)]:[]));
-  $('link').textContent=$('go').href=SITE+(lang?'uk/':'')+"#"+pack([n,m,d===t.d?'':d||'\u00a0',s,lang,w===WHEN(lang)[0]?'':w||'\u00a0']);
+  $('link').textContent=$('go').href=SITE+(lang?'uk/':'')+'#'+seal([n,m,d===t.d?'':d||'\u00a0',s,lang,w===WHEN(lang)[0]?'':w||'\u00a0']);
+  const [su,hi,tx,snd]=MAIL[lang],q=encodeURIComponent,body=[hi(n),tx,$('link').textContent,snd,s||t.s].join('\r\n\r\n');$('mail').href=`mailto:?subject=${q(su)}&body=${q(body)}`;$('gm').href=`https://mail.google.com/mail/?view=cm&fs=1&su=${q(su)}&body=${q(body)}`;
 }
 document.querySelectorAll('input,textarea').forEach(e=>e.oninput=make);
 $('cp').onclick=async()=>{let ok=true;try{await navigator.clipboard.writeText($('link').textContent)}catch{ok=false;getSelection().selectAllChildren($('link'))}$('cp').textContent=ok?'[ СКОПІЙОВАНО ]':'[ ВИДІЛЕНО, СКОПІЮЙ ]';setTimeout(()=>$('cp').textContent='[ СКОПІЮВАТИ ]',1800)};

@@ -24,7 +24,7 @@ section{margin-top:2.6em}
 /* слова: лист, поруч Леонтович, поруч – про літери й [ AGAIN ]; усі колонки починаються на одній лінії */
 #go{color:var(--tail,var(--other))}.hd{color:var(--tail,var(--one))}.hd,#hint{margin:0}.hd{margin-bottom:.45em}#hint,#piece{color:var(--tail,var(--one))}#cap{display:grid;grid-template-columns:2fr 1fr 1fr;gap:28px;margin-top:1.1em}#hint2{display:none}#sign{margin-top:1.3em;overflow-wrap:anywhere}#when{max-width:24ch;overflow-wrap:anywhere}
 #go{display:block;margin:-12px 0 calc(.45em - 12px)}#piece a{text-decoration:none}#piece a:hover,#piece a:focus-visible{text-decoration:underline}
-@media(max-width:600px){#cap{grid-template-columns:1fr max-content;gap:0 1.2em}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}#hint span{display:none}#hint2{display:block;width:0;min-width:100%;margin-top:.9em}}
+@media(max-width:600px){#cap{grid-template-columns:minmax(min-content,1fr) auto;gap:0 1em}#go{white-space:nowrap;text-align:left}#let{display:contents}#says{grid-column:1/-1}#sign,#when{margin-top:1.1em}#tch,#piece{margin-top:1.5em}#tch{order:1}#piece{order:2}#hint span{display:none}#hint2{display:block;width:0;min-width:100%;margin-top:.9em}}
 /* імʼя: антиква, решта: моноширинний */
 #name{margin:.5em 0 1em}
 .w{display:flex;padding-bottom:calc(var(--n)*2.4 + var(--s)*var(--nk,1)*.1);margin-left:calc(var(--s)*var(--nk,1)*-.06)}
@@ -487,7 +487,8 @@ function fitAll(){ // приміряємо готовий лист і шукає
   // імʼя лишається великим: довгому листу поступається партитура, аж до тонкої смужки; дрібнішає імʼя, лише коли інакше ніяк
   let rk=1;find:for(const [n,t,rs] of [[1,false,[...big,.6,.5,.42]],[1,true,[.6,.5,.42,.34,.27]],[1,2,[.34,.27,.2]],[.88,2,[.2]],[.76,2,[.2]],...(H<480?[[.66,2,[.2]],[.56,2,[.2]],[.46,2,[.2]]]:[[1,true,[.27]]])])for(const r of rs){set(n,rk=r,t);if(fits())break find}
   const x=R.getBoundingClientRect().left;R.style.marginLeft=-x+'px';R.style.width=W+'px';B.offsetHeight;B.classList.remove('still');
-  const b=R.getBoundingClientRect(),rh=parseFloat(B.style.getPropertyValue('--rh')),low=Math.min(b.bottom,H-12);LIFT=b.bottom-low;RK=[Math.max(rk,Math.min(big[0],(low-$('name').getBoundingClientRect().bottom-8)/rh)),rk];VW=W;HALF=W/2/(chw*rk);roll2.e=null;
+  const b=R.getBoundingClientRect(),rh=parseFloat(B.style.getPropertyValue('--rh')),low=Math.min(b.bottom,H-12);LIFT=b.bottom-low;tag=parseFloat($('name').style.getPropertyValue('--n'))*(uk?2.8:1.5)+14;fitAll.h=H; // tag: місце для назв нот під імʼям
+  RK=[Math.max(rk,Math.min(big[0],(low-$('name').getBoundingClientRect().bottom-8)/rh),Math.min(W<600?2.4:1.9,(low-$('name').getBoundingClientRect().bottom-tag)/rh)),rk];VW=W;HALF=W/2/(chw*rk);roll2.e=null;
   const full=rh*RK[0]+LIFT;R.style.height=full+'px';R.style.marginTop=rh*rk-full+'px';if(scrollY!==y)scrollTo(0,y);
 }
 function spread(){ // підписи під літерами розсуваються рівно настільки, щоб між ними був просвіт
@@ -811,7 +812,8 @@ async function start(){
   state='gate';ac=fresh();loaded=voices(ac);document.querySelectorAll('#pick b').forEach(b=>b.textContent=L.find(l=>l.on)?.ch??L[0].ch);$('whom').textContent=nm;$('gate').hidden=false;if(!window.sample)seen(nm);
 }
 setAnim(1);
-addEventListener('hashchange',start);let seenW=innerWidth;addEventListener('resize',()=>{const same=innerWidth===seenW;seenW=innerWidth;if(same&&matchMedia('(pointer:coarse)').matches)return;if(pl){build();if(state&&state!=='gate'&&state!=='open')draw()}});
+addEventListener('hashchange',start);let seenW=innerWidth,later=0;addEventListener('resize',()=>{const same=innerWidth===seenW;seenW=innerWidth;if(same&&matchMedia('(pointer:coarse)').matches){clearTimeout(later);later=setTimeout(()=>{if(pl&&['play','pause','done'].includes(state)&&!scrollY&&Math.abs(innerHeight-fitAll.h)>4){build();draw()}},300);return} // панелі браузера змінили висоту: приміряємо наново
+  if(pl){build();if(state&&state!=='gate'&&state!=='open')draw()}});
 start();
 /*TUNE*/
 if(EDIT){

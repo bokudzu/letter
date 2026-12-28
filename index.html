@@ -261,7 +261,8 @@ function roll(pl){ // нове прослуховування: інша тона
     return {ls,pc,parts,p:q,p2,s:s*3,d:d*3,pass,gap:best.seq[i+1]?.pass!==pass}});
   notes.forEach((n,i)=>{const o=i===notes.length-1?0:Math.min(n.d-2,(Math.random()*5|0)/2);if(o<=0)return;n.s+=o;n.d-=o;if(i)notes[i-1].d+=o});
   pl.L.forEach(l=>{l.on=ns.some(x=>x.l===l)});
-  return {...pl,k,cur,P,notes:compose(k,ns),id:best.id};
+  const nth=(pl.nth||0)+1,down=nth===2||nth>2&&Math.random()<.5; // глісандо: спершу вгору, удруге вниз, далі навмання
+  return {...pl,k,cur,P,nth,notes:compose(k,ns,down),id:best.id};
 }
 function duet(seq){ // зрідка дві сусідні ноти імені звучать разом: терція, кварта, квінта або секста, без повтору з сусідами
   seq.forEach(x=>x.parts=[{pc:x.pc,ls:x.ls}]);
@@ -282,7 +283,7 @@ function breathe(seq){ // іноді, приблизно в кожному тр�
 }
 /* Вільний голос імені (чверті від початку твору):
    123–153 довгі ноти з каноном · 153–180 розгін · 180–192 ритм «Щедрика» на кульмінації · 192–225 широко, з відлунням · 227 глісандо */
-function compose(k,ns){
+function compose(k,ns,down){
   const R5=x=>Math.round(x*2)/2, rnd=Math.random, items=ns.map(x=>({l:x.l.i,rk:x.rk})), pcs=[...new Set(items.flatMap(x=>x.rk))];
   let out;
   for(let z=0;z<60;z++){
@@ -318,8 +319,8 @@ function compose(k,ns){
   if(rnd()<.6){const n=pick([long[2]||long[0],wide[wide.length-1]]),c=mix(pcs.filter(pc=>{const d=(pc-n.pc+12)%12,ic=Math.min(d,12-d);return ic>2&&ic<6}));
     for(const pc of c){const l=who(pc);let q=60+pc;for(let o=q;o<=88;o+=12)if(o>=67&&Math.abs(o-n.p)<Math.abs(q-n.p))q=o;if(l===n.ls[0]||!free(q,n.s,n.d,n))continue;n.p2=q;n.parts=[...n.parts,{pc,ls:[l]}];n.ls=[...n.ls,l];break}}
   // глісандо перед останньою нотою хору: усі ноти імені знизу вгору, дедалі повільніше, до II або VI ступеня; хор замикає
-  const top=Math.min(...pcs.map(p=>rank(p,k))),end=pick(pcs.filter(p=>rank(p,k)===top));let T=78;while(T%12!==end)T++;
-  const run=[];for(let p=T-1;p>=T-28&&run.length<13;p--)if(pcs.includes((p+120)%12))run.unshift(p);
+  const top=Math.min(...pcs.map(p=>rank(p,k))),end=pick(pcs.filter(p=>rank(p,k)===top));let T=78;while(T%12!==end)T++;if(down)T-=12; // згори вниз: той самий ступінь, октавою нижче
+  const run=[],way=down?1:-1;for(let p=T+way;Math.abs(p-T)<=28&&p<=94&&run.length<13;p+=way)if(pcs.includes((p+120)%12))run.unshift(p);
   const toQ=beatAt,st=run.map((_,i)=>(.075+.2*(i/Math.max(1,run.length-1))**2.2)*(.85+rnd()*.3)),len=st.reduce((a,x)=>a+x,0),want=Math.min(1.5,.22*run.length+.1),ring={};
   let x=sec(LAST)-.92-want;
   run.forEach((p,i)=>{const step=st[i]*want/len,c=items.filter(y=>y.rk.includes(p%12)),l=c[(ring[p%12]=(ring[p%12]??-1)+1)%c.length].l;
@@ -596,14 +597,14 @@ function calmDown(){ // імʼя вже повне: далі ним керує �
 function draw(){
   const q=state==='play'||state==='pause'?clock():state==='done'?1e9:-1, over=q>E0+1, z=crown();let now={};
   if(q>=0&&!over){ // останній удар кожної літери
-    if(!pl.seq){pl.seq=[];pl.seen=0;const hit=(...a)=>pl.seq.push(a);pl.hits.forEach(h=>h.ls.forEach(l=>hit(l,sec(h.q),h.pc,.35,Math.max(.16,sec(h.q+h.d)-sec(h.q)-.04),h.p))); pl.notes.forEach(n=>n.parts.forEach(y=>y.ls.forEach(l=>hit(l,sec(n.s),y.pc,n.kind==='last'?1.6:HOLD,Math.max(.12,sec(n.s+n.d)-sec(n.s)-.04),y===n.parts[1]?n.p2:n.p))));pl.seq.sort((a,b)=>a[1]-b[1])}
-    if(q<pl.lastq||!pl.seen){pl.seen=0;pl.now={}}pl.lastq=q;while(pl.seen<pl.seq.length&&pl.seq[pl.seen][1]<=q){const [l,...x]=pl.seq[pl.seen++];pl.now[l]=x}now=pl.now;
+    if(!pl.seq){pl.seq=[];pl.seen=0;const hit=(...a)=>pl.seq.push(a);pl.hits.forEach(h=>h.ls.forEach(l=>hit(l,sec(h.q),h.pc,.35,Math.max(.16,sec(h.q+h.d)-sec(h.q)-.04),h.p))); pl.notes.forEach(n=>n.parts.forEach(y=>y.ls.forEach(l=>hit(l,sec(n.s),y.pc,n.kind==='last'?1.6:HOLD,Math.max(.12,sec(n.s+n.d)-sec(n.s)-.04),y===n.parts[1]?n.p2:n.p,1))));pl.seq.sort((a,b)=>a[1]-b[1])}
+    if(q<pl.lastq||!pl.seen){pl.seen=0;pl.now={}}pl.lastq=q;while(pl.seen<pl.seq.length&&pl.seq[pl.seen][1]<=q){const [l,...x]=pl.seq[pl.seen++];x[6]=Math.max(x[5]?x[0]+x[3]:0,pl.now[l]?.[6]||0);pl.now[l]=x}now=pl.now;
   }
   if(ANIM&&!over)perform(q,now,z);if(over)calmDown();
   if(!ANIM||over)for(const x of L){ if(x.ch===' ')continue; const l=x.i;
     if(over){const a=(performance.now()-(poke[l]||-1e9))/1000;if(ANIM===1){show(l,(performance.now()-Math.max(poke[l]||-1e9,wink[l]||-1e9))/1000>=CFG.blink);continue}put(l,1,a<4?Math.exp(-a/.45):0);continue}
-    const n=now[l], a=n?q-n[0]:1e9, D=.5+3.5*Math.min(1,(n?n[0]:0)/z), hot=a<(n?.[2]??0), here=q>=stay[l]; // зникає від 0,5 с на початку до 4 с наприкінці
-    const see=here?Math.min(1,.15+(q-stay[l])/.35):hot?1:a<n?.[2]+D?(1-(a-n[2])/D)**1.2:0;
+    const n=now[l], a=n?q-n[0]:1e9, D=.5+3.5*Math.min(1,(n?n[0]:0)/z), hold=n?Math.max(n[2],n[6]-n[0]):0, hot=a<hold, here=q>=stay[l]; // літера соло світиться, доки звучить її нота; // зникає від 0,5 с на початку до 4 с наприкінці
+    const see=here?Math.min(1,.15+(q-stay[l])/.35):hot?1:a<hold+D?(1-(a-hold)/D)**1.2:0;
     put(l,here&&hot?1:see,a<4?Math.exp(-a/(n[2]>1?1.1:.42)):0,see&&q<z?n?.[1]:undefined);
   }
   roll2(q); const calmNow=state==='play'&&q<z-.1;if(calmNow&&draw.was===pl)return;draw.was=calmNow?pl:null; // до листа на сторінці нічого не змінюється

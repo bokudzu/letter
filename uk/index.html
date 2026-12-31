@@ -739,7 +739,7 @@ function invite(){
   if(!nt){go(18000);ht=setTimeout(hop,900)} if(!tried&&Object.keys(poke).length){tried=true;go(4000)}
 }
 function loop(){const me=token;(function step(){if(me!==token)return;
-  if(state==='play'&&clock()>=Math.max(E0+2.5,signs()+2)){state='done';clearInterval(timer);word('AGAIN')}
+  if(state==='play'&&clock()>=Math.max(E0+2.5,signs()+2)){state='done';tell('finish',{color:document.documentElement.dataset.c});clearInterval(timer);word('AGAIN')}
   draw();if(state==='play')requestAnimationFrame(step)})()}
 function feed(){const lim=ac.currentTime-t0+(FX.open?.6:2.2);while(next<ev.length&&sec(ev[next].q)<lim)sound(ac,st,ev[next++],t0)}
 
@@ -761,7 +761,7 @@ const wake=ms=>(loud(),Promise.race([ac.resume().catch(()=>{}),new Promise(r=>se
 function begin(){
   $('gate').hidden=true;$('sw').hidden=!EDIT;$('m').hidden=false;build();clearInterval(timer);token++;poke={};
   if(ac.state!=='running'){state='done';draw();return} // звуку немає зовсім: показуємо готовий лист
-  st=studio(ac);t0=ac.currentTime+1.1;next=0;state='play';awake();feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
+  st=studio(ac);t0=ac.currentTime+1.1;next=0;state='play';tell('play',{color:document.documentElement.dataset.c,time:heard++?'again':'first'});awake();feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
 }
 /* кольори: вибір на вході відкриває лист; маленький перемикач унизу змінює їх будь-коли */
 const COL=['linen','night','viburnum'];
@@ -779,7 +779,7 @@ function dye(c,keep){
   let old=null;try{old=localStorage.getItem('letter-colours')}catch{} dye(old==='che'+'rry'?'viburnum':old);
 }
 document.querySelectorAll('#sw button').forEach(b=>b.onclick=()=>{dye(b.value,true);b.blur()});
-document.querySelectorAll('#pick button').forEach(b=>b.onclick=async()=>{if(state!=='gate')return;state='open';const me=token;dye(b.value,true);$('gate').classList.add('go');
+document.querySelectorAll('#pick button').forEach(b=>b.onclick=async()=>{if(state!=='gate')return;state='open';const me=token;dye(b.value,true);tell('color',{color:b.value});$('gate').classList.add('go');
   await Promise.all([wake(2500),full(),loaded,settings,new Promise(r=>setTimeout(r,650))]);if(me===token&&state==='open')begin()});
 async function toggle(){ // пауза: дотик будь-де або пробіл
   if(state==='play'){state='pause';word('RESUME');draw();await ac.suspend()}
@@ -875,14 +875,16 @@ function read(){ // порожнє повідомлення: «— happy new yea
   $('says').replaceChildren(...t.map(x=>{const p=document.createElement('p');p.className='late';p.textContent=x;return p}));
   return f[0].replace(/\s+/g,' ').trim().slice(0,40);
 }
-let loaded=null;
+let loaded=null,heard=0;
 /* ---------- лічильник відкриттів (Umami): працює лише на справжньому сайті; імʼя іде подією, в адресу воно не потрапляє ---------- */
 const ASSETS='../assets/';
 const UMAMI='b306f09f-ee2d-4ece-9b48-d56519b2ecfe',HOME='letter.saprykin.eu';let umamiGo=null;
 try{const q=new URLSearchParams(location.search);if(q.has('me'))q.get('me')==='0'?localStorage.removeItem('umami.disabled'):localStorage.setItem('umami.disabled','1')}catch{} // ?me – не рахувати мене на цьому пристрої; ?me=0 – знову рахувати
 if(location.hostname===HOME){const t=document.createElement('script');t.defer=true;t.src='https://cloud.umami.is/script.js';t.dataset.websiteId=UMAMI;t.dataset.autoTrack='false';t.dataset.domains=HOME;t.dataset.excludeHash='true';t.onload=()=>umamiGo?.();document.head.append(t)}
-const seen=nm=>{if(location.hostname!==HOME)return;const url='/'+nm.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,''),go=()=>{umami.track(p=>({...p,url,title:nm}));umami.track(p=>({...p,url,title:nm,name:'open',data:{name:nm}}))}; // у списку сторінок Umami: /христю-мельник; у справжню адресу імʼя не потрапляє
-  window.umami?go():umamiGo=go};
+/* події: open – відкрили, color – обрали кольори, play – зазвучала музика, finish – дослухали до кінця. В Umami вони стоять біля сторінки адресата: /христю-мельник */
+let page=null;const wait4=[],send=f=>{if(location.hostname!==HOME)return;if(!window.umami)return void wait4.push(f);try{f()}catch{}};umamiGo=()=>wait4.splice(0).forEach(send); // збій лічильника не зупиняє музику
+const tell=(name,data)=>{const to=page;if(to)send(()=>umami.track(p=>({...p,...to,name,data:{name:to.title,...data}})))};
+const seen=nm=>{const to=page={url:'/'+nm.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,''),title:nm};send(()=>umami.track(p=>({...p,...to})));tell('open')}; // у справжню адресу імʼя не потрапляє
 /* екран телефона не гасне, поки грає музика (де браузер це дозволяє) */
 let screenLock=null;
 async function awake(){try{const on=state==='play'&&document.visibilityState==='visible';
@@ -894,7 +896,7 @@ async function start(){
   await document.fonts.load('800 40px Name','AБ').catch(()=>{});if(me!==token)return;const nm=read();L=nm?cipher(nm):[];pl=L.length?plan(L):null;
   $('f').hidden=!!pl;$('m').hidden=true;$('gate').hidden=$('sw').hidden=true;$('gate').classList.remove('go');state='';if(!pl)return;
   ev=events(pl);settle();build();poke={};
-  state='gate';ac=fresh();loaded=voices(ac);document.querySelectorAll('#pick b').forEach(b=>b.textContent=L.find(l=>l.on)?.ch??L[0].ch);$('whom').textContent=nm;$('gate').hidden=false;if(!window.sample)seen(nm);
+  state='gate';ac=fresh();loaded=voices(ac);document.querySelectorAll('#pick b').forEach(b=>b.textContent=L.find(l=>l.on)?.ch??L[0].ch);$('whom').textContent=nm;$('gate').hidden=false;page=null;heard=0;if(!window.sample)seen(nm);
 }
 setAnim(1);
 addEventListener('hashchange',start);let seenW=innerWidth,later=0;addEventListener('resize',()=>{const same=innerWidth===seenW;seenW=innerWidth;if(same&&matchMedia('(pointer:coarse)').matches){clearTimeout(later);later=setTimeout(()=>{if(pl&&['play','pause','done'].includes(state)&&!scrollY&&Math.abs(innerHeight-fitAll.h)>4){build();draw()}},300);return} // панелі браузера змінили висоту: приміряємо наново

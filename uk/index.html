@@ -739,7 +739,7 @@ function invite(){
   if(!nt){go(18000);ht=setTimeout(hop,900)} if(!tried&&Object.keys(poke).length){tried=true;go(4000)}
 }
 function loop(){const me=token;(function step(){if(me!==token)return;
-  if(state==='play'&&clock()>=Math.max(E0+2.5,signs()+2)){state='done';tell('finish',{color:document.documentElement.dataset.c});clearInterval(timer);word('AGAIN')}
+  if(state==='play'&&clock()>=Math.max(E0+2.5,signs()+2)){state='done';tell('finish',{color:document.documentElement.dataset.c,key:tonic()+' minor'});clearInterval(timer);word('AGAIN')}
   draw();if(state==='play')requestAnimationFrame(step)})()}
 function feed(){const lim=ac.currentTime-t0+(FX.open?.6:2.2);while(next<ev.length&&sec(ev[next].q)<lim)sound(ac,st,ev[next++],t0)}
 
@@ -761,7 +761,7 @@ const wake=ms=>(loud(),Promise.race([ac.resume().catch(()=>{}),new Promise(r=>se
 function begin(){
   $('gate').hidden=true;$('sw').hidden=!EDIT;$('m').hidden=false;build();clearInterval(timer);token++;poke={};
   if(ac.state!=='running'){state='done';draw();return} // звуку немає зовсім: показуємо готовий лист
-  st=studio(ac);t0=ac.currentTime+1.1;next=0;state='play';tell('play',{color:document.documentElement.dataset.c,time:heard++?'again':'first'});awake();feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
+  st=studio(ac);t0=ac.currentTime+1.1;next=0;state='play';tell('play',{color:document.documentElement.dataset.c,key:tonic()+' minor',time:heard++?'again':'first'});awake();feed();timer=setInterval(()=>state==='play'&&feed(),300);loop();
 }
 /* кольори: вибір на вході відкриває лист; маленький перемикач унизу змінює їх будь-коли */
 const COL=['linen','night','viburnum'];
@@ -787,7 +787,7 @@ async function toggle(){ // пауза: дотик будь-де або проб
 }
 $('go').onclick=async e=>{e.stopPropagation();
   if(state==='pause')return toggle(); if(state!=='done'&&!(state==='play'&&ready))return;
-  state='wait';token++;clearInterval(timer);
+  state='wait';flush();token++;clearInterval(timer);
   pl=roll(pl);ev=events(pl);settle();build();
   ac.close();ac=fresh();const up=wake(2500);full();await up;scrollTo(0,0);begin();
 };
@@ -807,7 +807,7 @@ function touch(e){
   // звучить і золотіє остання нота цієї літери, яку видно; якщо не видно жодної, партитура сама під’їжджає до останньої
   const all=ev.filter(n=>n.name&&!n.dbl&&n.ls.includes(l)&&lamp.has(n)),W=$('roll').clientWidth/2/(chw*RK[1]),seen=all.filter(n=>{const m=lamp.get(n);return m.a+m.n>roll2.k-W+1&&m.a<roll2.k+W-1}),n=(seen.length?seen:all).pop();
   if(!seen.length)glide(lamp.get(n).a);
-  ac.resume();sound(ac,st,{name:1,ding:1,q:0,d:2,p:n.p,v:1},ac.currentTime+.01);gild(n,1);shine(l,1);caption(l,n.p,matchMedia('(hover:hover)').matches?.5:2);
+  ac.resume();sound(ac,st,{name:1,ding:1,q:0,d:2,p:n.p,v:1},ac.currentTime+.01);did('letters',byHand(e),1);gild(n,1);shine(l,1);caption(l,n.p,matchMedia('(hover:hover)').matches?.5:2);
 }
 addEventListener('pointermove',touch);addEventListener('pointerdown',touch);addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')over=-1});
 /* піанорол у готовому листі: нота звучить один раз, коли вказівник заходить на її хрестики, зі своєю довжиною */
@@ -822,7 +822,7 @@ function strum(e){
   const id=k?k.e:null;if(id===key&&!(k&&e.type==='pointerdown'))return;key=id;if(!k)return;
   const n=k.e,d=Math.max(.35,Math.min(4,sec(n.q+k.d)-sec(n.q)));
   ac.resume();sound(ac,st,{name:n.name,ding:1,q:0,d:d/BEAT,p:n.p,v:Math.max(.6,n.v)},ac.currentTime+.01);
-  gild(n,d);if(n.name)n.ls.forEach(l=>{shine(l,d);caption(l,n.p,d)});
+  did('score',byHand(e),1);gild(n,d);if(n.name)n.ls.forEach(l=>{shine(l,d);caption(l,n.p,d)});
 }
 /* готовий ролик прокручується назад до початку і вперед: на комп’ютері коліщатком, тачпадом або перетягуванням, на телефоні двома пальцями */
 let drag=null,slid=-1e9,two=null,hush=false,sail=0;
@@ -831,16 +831,16 @@ const slide=px=>{const was=pan;pan+=px/(chw*RK[1]);roll2(1e9);slid=performance.n
 {
   const R=$('roll'),mid=e=>(e.touches[0].clientX+e.touches[1].clientX)/2;
   R.addEventListener('touchstart',e=>{cancelAnimationFrame(sail);if(e.touches.length!==2||!document.body.classList.contains('end'))return;if(e.cancelable)e.preventDefault();two={x:mid(e),t:performance.now(),v:0};hush=true},{passive:false});
-  R.addEventListener('touchmove',e=>{if(!two||e.touches.length<2)return;if(e.cancelable)e.preventDefault();const x=mid(e),t=performance.now(),dx=two.x-x;two.v=two.v*.5+dx/Math.max(8,t-two.t)*8;two.x=x;two.t=t;slide(dx)},{passive:false});
+  R.addEventListener('touchmove',e=>{if(!two||e.touches.length<2)return;if(e.cancelable)e.preventDefault();const x=mid(e),t=performance.now(),dx=two.x-x;two.v=two.v*.5+dx/Math.max(8,t-two.t)*8;two.x=x;two.t=t;if(slide(dx))did('scroll','fingers')},{passive:false});
   const end=e=>{if(two&&e.touches.length<2){let v=performance.now()-two.t<80?two.v:0;two=null;const go=()=>{if(Math.abs(v)<.3||!slide(v))return;v*=.95;sail=requestAnimationFrame(go)};go()}if(!e.touches.length)hush=false};
   addEventListener('touchend',end);addEventListener('touchcancel',end);
 }
 if(matchMedia('(hover:hover) and (pointer:fine)').matches){
   const R=$('roll'),ok=()=>document.body.classList.contains('end');
   document.documentElement.classList.add('desk');
-  R.addEventListener('wheel',e=>{if(!ok()||e.ctrlKey)return;const h=Math.abs(e.deltaX)>Math.abs(e.deltaY),moved=slide((h?e.deltaX:e.deltaY)*(e.deltaMode===1?18:e.deltaMode===2?innerWidth*.8:1));if(moved||h)e.preventDefault()},{passive:false});
+  R.addEventListener('wheel',e=>{if(!ok()||e.ctrlKey)return;const h=Math.abs(e.deltaX)>Math.abs(e.deltaY),moved=slide((h?e.deltaX:e.deltaY)*(e.deltaMode===1?18:e.deltaMode===2?innerWidth*.8:1));if(moved)did('scroll','wheel');if(moved||h)e.preventDefault()},{passive:false});
   R.addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&e.button===0&&ok()){drag={x:e.clientX,on:false};e.preventDefault()}});
-  addEventListener('pointermove',e=>{if(!drag)return;if(!(e.buttons&1)){drag=null;R.classList.remove('held');return}const dx=e.clientX-drag.x;if(!drag.on&&Math.abs(dx)<4)return;drag.on=true;R.classList.add('held');drag.x=e.clientX;slide(-dx)});
+  addEventListener('pointermove',e=>{if(!drag)return;if(!(e.buttons&1)){drag=null;R.classList.remove('held');return}const dx=e.clientX-drag.x;if(!drag.on&&Math.abs(dx)<4)return;drag.on=true;R.classList.add('held');drag.x=e.clientX;if(slide(-dx))did('scroll','drag')});
   addEventListener('pointerup',()=>{drag=null;R.classList.remove('held')});
 }
 addEventListener('pointermove',strum);addEventListener('pointerdown',strum);for(const t of ['pointerup','pointercancel'])addEventListener(t,e=>{if(e.pointerType!=='mouse')key=null});
@@ -881,9 +881,13 @@ const ASSETS='../assets/';
 const UMAMI='b306f09f-ee2d-4ece-9b48-d56519b2ecfe',HOME='letter.saprykin.eu';let umamiGo=null;
 try{const q=new URLSearchParams(location.search);if(q.has('me'))q.get('me')==='0'?localStorage.removeItem('umami.disabled'):localStorage.setItem('umami.disabled','1')}catch{} // ?me – не рахувати мене на цьому пристрої; ?me=0 – знову рахувати
 if(location.hostname===HOME){const t=document.createElement('script');t.defer=true;t.src='https://cloud.umami.is/script.js';t.dataset.websiteId=UMAMI;t.dataset.autoTrack='false';t.dataset.domains=HOME;t.dataset.excludeHash='true';t.onload=()=>umamiGo?.();document.head.append(t)}
-/* події: open – відкрили, color – обрали кольори, play – зазвучала музика, finish – дослухали до кінця. В Umami вони стоять біля сторінки адресата: /христю-мельник */
+/* події: open – відкрили, color – обрали кольори, play – зазвучала музика, finish – дослухали до кінця (key – тональність саме цього виконання). В Umami вони стоять біля сторінки адресата: /христю-мельник */
 let page=null;const wait4=[],send=f=>{if(location.hostname!==HOME)return;if(!window.umami)return void wait4.push(f);try{f()}catch{}};umamiGo=()=>wait4.splice(0).forEach(send); // збій лічильника не зупиняє музику
 const tell=(name,data)=>{const to=page;if(to)send(()=>umami.track(p=>({...p,...to,name,data:{name:to.title,...data}})))};
+/* готовий лист: letters – торкалися літер, score – грали на партитурі, scroll – гортали її. Одна подія на кожну серію дотиків: коли 4 с тихо, перед повтором або коли сторінку ховають */
+const acts={},report=k=>{const a=acts[k];if(!a)return;delete acts[k];clearTimeout(a.off);tell(k,{how:a.how,...(a.n?{notes:a.n}:{}),key:tonic()+' minor'})},flush=()=>Object.keys(acts).forEach(report);
+const did=(k,how,n=0)=>{const a=acts[k]??={n:0,how};a.n+=n;if(how!=='hover')a.how=how;clearTimeout(a.off);a.off=setTimeout(()=>report(k),4000)}, byHand=e=>e.pointerType!=='mouse'?'tap':e.type==='pointerdown'||e.buttons&1?'click':'hover';
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flush()});
 const seen=nm=>{const to=page={url:'/'+nm.trim().toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'-').replace(/^-|-$/g,''),title:nm};send(()=>umami.track(p=>({...p,...to})));tell('open')}; // у справжню адресу імʼя не потрапляє
 /* екран телефона не гасне, поки грає музика (де браузер це дозволяє) */
 let screenLock=null;
@@ -892,6 +896,7 @@ async function awake(){try{const on=state==='play'&&document.visibilityState==='
   else if(!on&&screenLock){const w=screenLock;screenLock=null;await w.release()}}catch{screenLock=null}}
 setInterval(awake,1500);document.addEventListener('visibilitychange',awake);
 async function start(){
+  flush();
   clearInterval(timer);token++;const me=token;if(ac){ac.close();ac=null}
   await document.fonts.load('800 40px Name','AБ').catch(()=>{});if(me!==token)return;const nm=read();L=nm?cipher(nm):[];pl=L.length?plan(L):null;
   $('f').hidden=!!pl;$('m').hidden=true;$('gate').hidden=$('sw').hidden=true;$('gate').classList.remove('go');state='';if(!pl)return;
